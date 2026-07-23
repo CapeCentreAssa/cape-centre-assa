@@ -1,0 +1,165 @@
+/* ===== GLOBAL RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: #0a0d14;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* ===== BACKGROUND GLOW SHAPES ===== */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+}
+
+body::before {
+    top: -150px;
+    left: -150px;
+    background: linear-gradient(45deg, #ff00cc, #ffcc00);
+}
+
+body::after {
+    bottom: -150px;
+    right: -150px;
+    background: linear-gradient(45deg, #ff00cc, #ff6600);
+}
+
+/* ===== HEADER ===== */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 40px;
+    background: rgba(10, 13, 20, 0.6);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* ===== TITLE ===== */
+header h1 {
+    font-size: 1.5rem;
+    background: linear-gradient(90deg, #ff00cc, #ffcc00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ===== NAV ===== */
+nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: #ccc;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    position: relative;
+    transition: 0.3s;
+}
+
+/* underline animation */
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, #ff00cc, #ffcc00);
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #fff;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ===== MAIN CONTENT ===== */
+main {
+    padding: 120px 40px 60px;
+    max-width: 900px;
+    margin: auto;
+}
+
+/* ===== HEADINGS ===== */
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 3px;
+    margin-top: 10px;
+    background: linear-gradient(90deg, #ff00cc, #ffcc00);
+}
+
+/* ===== TEXT ===== */
+p {
+    color: #bbbbbb;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* ===== CARD STYLE (for sections later) ===== */
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 25px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 30px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 0, 204, 0.2);
+}
+
+/* ===== BUTTON STYLE ===== */
+.button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #ff00cc, #ffcc00);
+    color: #000;
+    transition: 0.3s;
+}
+
+.button:hover {
+    opacity: 0.8;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    text-align: center;
+    padding: 30px;
+    margin-top: 60px;
+    background: rgba(10, 13, 20, 0.6);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: #888;
+}
