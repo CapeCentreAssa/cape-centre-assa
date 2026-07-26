@@ -51,7 +51,6 @@ header {
     z-index: 1000;
 }
 
-/* ===== TITLE ===== */
 header h1 {
     font-size: 1.5rem;
     background: linear-gradient(90deg, #ff00cc, #ffcc00);
@@ -70,7 +69,6 @@ nav a {
     transition: 0.3s;
 }
 
-/* underline animation */
 nav a::after {
     content: "";
     position: absolute;
@@ -90,11 +88,45 @@ nav a:hover::after {
     width: 100%;
 }
 
-/* ===== MAIN CONTENT ===== */
+/* ===== MAIN ===== */
 main {
     padding: 120px 40px 60px;
-    max-width: 900px;
+    max-width: 1100px;
     margin: auto;
+}
+
+/* ===== HERO SECTION (FIXED) ===== */
+.hero {
+    display: flex;
+    align-items: stretch; /* KEY FIX: equal height */
+    justify-content: space-between;
+    gap: 50px;
+    margin-top: 40px;
+}
+
+.hero-text {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%; /* KEY FIX */
+    object-fit: cover; /* KEY FIX */
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(255, 0, 204, 0.3);
 }
 
 /* ===== HEADINGS ===== */
@@ -119,14 +151,34 @@ p {
     margin-bottom: 20px;
 }
 
-/* ===== CARD STYLE (for sections later) ===== */
+/* ===== SERVICES SECTION ===== */
+.services {
+    margin-top: 100px;
+    text-align: center;
+}
+
+.services p {
+    margin-bottom: 40px;
+}
+
+.service-cards {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.service-cards .card {
+    width: 260px;
+}
+
+/* ===== CARD ===== */
 .card {
     background: rgba(255, 255, 255, 0.05);
     border-radius: 16px;
     padding: 25px;
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    margin-top: 30px;
     transition: 0.3s;
 }
 
@@ -135,10 +187,29 @@ p {
     box-shadow: 0 10px 30px rgba(255, 0, 204, 0.2);
 }
 
-/* ===== BUTTON STYLE ===== */
+/* ===== IMAGE STRIP ===== */
+.image-strip {
+    display: flex;
+    gap: 15px;
+    margin-top: 80px;
+}
+
+.image-strip img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.image-strip img:hover {
+    transform: scale(1.05);
+}
+
+/* ===== BUTTON ===== */
 .button {
     display: inline-block;
-    margin-top: 20px;
+    margin: 10px 10px 0 0;
     padding: 10px 20px;
     border-radius: 25px;
     text-decoration: none;
