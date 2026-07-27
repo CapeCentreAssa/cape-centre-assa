@@ -95,44 +95,10 @@ main {
     margin: auto;
 }
 
-/* ===== JOIN SECTION (NEW) ===== */
+/* ===== JOIN SECTION ===== */
 .join-section {
     max-width: 700px;
     margin: auto;
-}
-
-/* ===== HERO SECTION ===== */
-.hero {
-    display: flex;
-    align-items: stretch;
-    justify-content: space-between;
-    gap: 50px;
-    margin-top: 40px;
-}
-
-.hero-text {
-    flex: 1.2;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.hero-text h1 {
-    font-size: 3rem;
-    margin-bottom: 20px;
-}
-
-.hero-image {
-    flex: 1;
-    display: flex;
-}
-
-.hero-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 20px;
-    box-shadow: 0 10px 40px rgba(255, 0, 204, 0.3);
 }
 
 /* ===== HEADINGS ===== */
@@ -157,61 +123,6 @@ p {
     margin-bottom: 20px;
 }
 
-/* ===== SERVICES SECTION ===== */
-.services {
-    margin-top: 100px;
-    text-align: center;
-}
-
-.services p {
-    margin-bottom: 40px;
-}
-
-.service-cards {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-.service-cards .card {
-    width: 260px;
-}
-
-/* ===== CARD ===== */
-.card {
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 16px;
-    padding: 25px;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(255, 0, 204, 0.2);
-}
-
-/* ===== IMAGE STRIP ===== */
-.image-strip {
-    display: flex;
-    gap: 15px;
-    margin-top: 80px;
-}
-
-.image-strip img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 15px;
-    transition: 0.3s;
-}
-
-.image-strip img:hover {
-    transform: scale(1.05);
-}
-
 /* ===== BUTTON ===== */
 .button {
     display: inline-block;
@@ -230,13 +141,42 @@ p {
     opacity: 0.8;
 }
 
-/* ===== PDF IFRAME (NEW) ===== */
-iframe {
+/* ===== FORM CONTAINER ===== */
+.form-container {
+    max-width: 800px;
+    margin: 50px auto;
+}
+
+/* Each page */
+.form-page {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+/* Background image */
+.form-bg {
     width: 100%;
-    height: 500px;
+    display: block;
     border-radius: 10px;
-    margin-top: 20px;
+}
+
+/* ===== INPUT FIELDS (IMPORTANT NEW PART) ===== */
+
+.form-input {
+    position: absolute;
+    padding: 1px 6px;
+    height: 16px;           /* 👈 THIS fixes the tall box */
     border: none;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.9);
+    font-size: 11px;
+    color: #000;
+    outline: none;
+}
+
+/* Optional: nicer focus effect */
+.form-input:focus {
+    box-shadow: 0 0 5px rgba(255, 0, 204, 0.6);
 }
 
 /* ===== FOOTER ===== */
