@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library | ASSA Cape Centre</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>ASSA Cape Centre</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="activities.html">What We Do</a>
+            <a href="speakers.html">Speakers</a>
+            <a href="telescopes.html">Telescopes</a>
+            <a href="library.html" class="active">Library</a>
+            <a href="join.html">Join</a>
+            <a href="faq.html">FAQ</a>
+            <a href="admin.html">Admin</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Centre Library</h2>
+        <p>
+            Search our catalogue of astronomy books, star atlases, and media. Click <strong>Borrow</strong> on any available item to check it out, and return it in person at a Cape Centre meeting.
+        </p>
+
+        <div class="controls-bar">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search by title, author, book nr, or subject...">
+            <select id="subjectFilter" class="filter-select">
+                <option value="ALL">All Subjects</option>
+            </select>
+            <select id="statusFilter" class="filter-select">
+                <option value="ALL">All Statuses</option>
+                <option value="Available">Available</option>
+                <option value="Unavailable (on loan)">Unavailable (on loan)</option>
+                <option value="Unavailable (missing)">Unavailable (missing)</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>No</th>
+                        <th>Book Nr</th>
+                        <th>Book Title</th>
+                        <th>Author</th>
+                        <th>Medium</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="libraryBody">
+                    <tr><td colspan="7">Loading library catalogue...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Borrow Modal -->
+    <div id="borrowModal" class="modal-backdrop">
+        <div class="modal-card">
+            <h3>Borrow Library Book</h3>
+            <p id="modalBookLabel" class="modal-subtitle"></p>
+            <form id="borrowForm">
+                <input type="hidden" id="borrowBookId">
+                <div class="form-group">
+                    <label for="firstName">Name *</label>
+                    <input type="text" id="firstName" required placeholder="e.g. Jane">
+                </div>
+                <div class="form-group">
+                    <label for="surname">Surname *</label>
+                    <input type="text" id="surname" required placeholder="e.g. Doe">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" required placeholder="e.g. 082 123 4567">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" required placeholder="e.g. jane@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="dateOut">Date Out *</label>
+                    <input type="date" id="dateOut" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeBorrowModal()">Cancel</button>
+                    <button type="submit" class="borrow-btn" id="confirmBorrowBtn">Confirm Borrow</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="save-toast"></div>
+
+    <script>
+        let allBooks = [];
+
+        function showToast(msg, isError = false) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = isError ? 'save-toast error' : 'save-toast';
+            t.style.display = 'block';
+            setTimeout(() => { t.style.display = 'none'; }, 3800);
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        async function loadLibrary() {
+            const { data, error } = await supabaseClient
+                .from('public_library')
+                .select('id, subject, no, book_nr, book_title, author, medium, status')
+                .order('id', { ascending: true })
+                .range(0, 999);
+
+            if (error) {
+                document.getElementById('libraryBody').innerHTML =
+                    `<tr><td colspan="7">Error loading library: ${escapeHtml(error.message)}</td></tr>`;
+                return;
+            }
+
+            allBooks = data || [];
+            populateSubjects();
+            renderTable();
+        }
+
+        function populateSubjects() {
+            const select = document.getElementById('subjectFilter');
+            const current = select.value;
+            const subjects = [...new Set(allBooks.map(b => (b.subject || '').trim()).filter(Boolean))].sort();
+            select.innerHTML = '<option value="ALL">All Subjects</option>' +
+                subjects.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+            if (subjects.includes(current)) select.value = current;
+        }
+
+        function renderTable() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const subjectFilter = document.getElementById('subjectFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            const tbody = document.getElementById('libraryBody');
+
+            const filtered = allBooks.filter(book => {
+                const statusVal = (book.status && book.status.trim() !== '') ? book.status.trim() : 'Available';
+                const subjectVal = (book.subject || '').trim();
+                const matchesSubject = subjectFilter === 'ALL' || subjectVal === subjectFilter;
+                const matchesStatus = statusFilter === 'ALL' || statusVal.toLowerCase() === statusFilter.toLowerCase();
+                const hay = [book.subject, book.no, book.book_nr, book.book_title, book.author, book.medium, statusVal]
+                    .filter(Boolean).join(' ').toLowerCase();
+                const matchesSearch = !query || hay.includes(query);
+                return matchesSubject && matchesStatus && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7">No matching books found.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(book => {
+                const status = (book.status && book.status.trim() !== '') ? book.status.trim() : 'Available';
+                const lower = status.toLowerCase();
+                let badgeClass = 'status-loan';
+                if (lower === 'available') badgeClass = 'status-available';
+                else if (lower.includes('missing')) badgeClass = 'status-missing';
+
+                const borrowAction = lower === 'available'
+                    ? `<div><button class="borrow-btn" onclick="openBorrowModal(${book.id})">Borrow</button></div>`
+                    : '';
+
+                return `
+                    <tr>
+                        <td>${escapeHtml(book.subject)}</td>
+                        <td>${escapeHtml(book.no)}</td>
+                        <td>${escapeHtml(book.book_nr)}</td>
+                        <td><strong>${escapeHtml(book.book_title)}</strong></td>
+                        <td>${escapeHtml(book.author)}</td>
+                        <td>${escapeHtml(book.medium)}</td>
+                        <td>
+                            <span class="status-badge ${badgeClass}">${escapeHtml(status)}</span>
+                            ${borrowAction}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openBorrowModal(id) {
+            const book = allBooks.find(x => x.id === id);
+            if (!book) return;
+            document.getElementById('borrowBookId').value = book.id;
+            const label = [book.book_nr, book.book_title].filter(Boolean).join(' — ');
+            document.getElementById('modalBookLabel').textContent = label;
+            document.getElementById('dateOut').value = new Date().toISOString().split('T')[0];
+            document.getElementById('borrowModal').classList.add('open');
+        }
+
+        function closeBorrowModal() {
+            document.getElementById('borrowModal').classList.remove('open');
+            document.getElementById('borrowForm').reset();
+        }
+
+        document.getElementById('borrowForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('confirmBorrowBtn');
+            btn.disabled = true;
+            btn.textContent = 'Submitting...';
+
+            const id = parseInt(document.getElementById('borrowBookId').value, 10);
+            const firstName = document.getElementById('firstName').value.trim();
+            const surname = document.getElementById('surname').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const dateOut = document.getElementById('dateOut').value;
+
+            const { data, error } = await supabaseClient.rpc('borrow_book', {
+                p_id: id,
+                p_first_name: firstName,
+                p_surname: surname,
+                p_phone: phone,
+                p_email: email,
+                p_date_out: dateOut
+            });
+
+            btn.disabled = false;
+            btn.textContent = 'Confirm Borrow';
+
+            if (error || !data) {
+                showToast(error ? error.message : 'Book is no longer available.', true);
+                return;
+            }
+
+            closeBorrowModal();
+            showToast('Book checked out! Status updated to Unavailable (on loan).');
+            await loadLibrary();
+        });
+
+        document.getElementById('searchInput').addEventListener('input', renderTable);
+        document.getElementById('subjectFilter').addEventListener('change', renderTable);
+        document.getElementById('statusFilter').addEventListener('change', renderTable);
+
+        loadLibrary();
+    </script>
+</body>
+</html>

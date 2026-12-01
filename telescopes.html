@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telescopes & Equipment | ASSA Cape Centre</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>ASSA Cape Centre</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="activities.html">What We Do</a>
+            <a href="speakers.html">Speakers</a>
+            <a href="telescopes.html" class="active">Telescopes</a>
+            <a href="library.html">Library</a>
+            <a href="join.html">Join</a>
+            <a href="faq.html">FAQ</a>
+            <a href="admin.html">Admin</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Telescopes &amp; Equipment</h2>
+        <p>
+            Browse the Cape Centre's telescopes and astronomy equipment below. Items marked <strong>Available</strong> can be booked out directly by members using the <strong>Borrow</strong> button.
+        </p>
+
+        <div class="controls-bar">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search by number, description, category, or location...">
+            <select id="statusFilter" class="filter-select">
+                <option value="ALL">All Statuses</option>
+                <option value="Available">Available</option>
+                <option value="Unavailable (on loan)">Unavailable (on loan)</option>
+                <option value="Unavailable (missing)">Unavailable (missing)</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Number</th>
+                        <th>Description</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="equipmentBody">
+                    <tr><td colspan="5">Loading equipment inventory...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Borrow Modal -->
+    <div id="borrowModal" class="modal-backdrop">
+        <div class="modal-card">
+            <h3>Borrow Equipment</h3>
+            <p id="modalItemLabel" class="modal-subtitle"></p>
+            <form id="borrowForm">
+                <input type="hidden" id="borrowItemId">
+                <div class="form-group">
+                    <label for="firstName">Name *</label>
+                    <input type="text" id="firstName" required placeholder="e.g. Jane">
+                </div>
+                <div class="form-group">
+                    <label for="surname">Surname *</label>
+                    <input type="text" id="surname" required placeholder="e.g. Doe">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" required placeholder="e.g. 082 123 4567">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" required placeholder="e.g. jane@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="dateOut">Date Out *</label>
+                    <input type="date" id="dateOut" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeBorrowModal()">Cancel</button>
+                    <button type="submit" class="borrow-btn" id="confirmBorrowBtn">Confirm Borrow</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="save-toast"></div>
+
+    <script>
+        let allItems = [];
+
+        function showToast(msg, isError = false) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = isError ? 'save-toast error' : 'save-toast';
+            t.style.display = 'block';
+            setTimeout(() => { t.style.display = 'none'; }, 3800);
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        async function loadEquipment() {
+            const { data, error } = await supabaseClient
+                .from('public_equipment')
+                .select('id, category, number, description, location, status')
+                .order('id', { ascending: true });
+
+            if (error) {
+                document.getElementById('equipmentBody').innerHTML =
+                    `<tr><td colspan="5">Error loading equipment: ${escapeHtml(error.message)}</td></tr>`;
+                return;
+            }
+            allItems = data || [];
+            renderTable();
+        }
+
+        function renderTable() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            const tbody = document.getElementById('equipmentBody');
+
+            const filtered = allItems.filter(item => {
+                const statusVal = (item.status || 'Available').trim();
+                const matchesStatus = statusFilter === 'ALL' || statusVal.toLowerCase() === statusFilter.toLowerCase();
+                const hay = [item.category, item.number, item.description, item.location, statusVal]
+                    .filter(Boolean).join(' ').toLowerCase();
+                const matchesSearch = !query || hay.includes(query);
+                return matchesStatus && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5">No matching equipment found.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => {
+                const status = (item.status || 'Available').trim();
+                const lower = status.toLowerCase();
+                let badgeClass = 'status-loan';
+                if (lower === 'available') badgeClass = 'status-available';
+                else if (lower.includes('missing')) badgeClass = 'status-missing';
+
+                const borrowAction = lower === 'available'
+                    ? `<div><button class="borrow-btn" onclick="openBorrowModal(${item.id})">Borrow</button></div>`
+                    : '';
+
+                return `
+                    <tr>
+                        <td>${escapeHtml(item.category)}</td>
+                        <td>${escapeHtml(item.number)}</td>
+                        <td>${escapeHtml(item.description)}</td>
+                        <td>${escapeHtml(item.location)}</td>
+                        <td>
+                            <span class="status-badge ${badgeClass}">${escapeHtml(status)}</span>
+                            ${borrowAction}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openBorrowModal(id) {
+            const item = allItems.find(x => x.id === id);
+            if (!item) return;
+            document.getElementById('borrowItemId').value = item.id;
+            const label = [item.number, item.description].filter(Boolean).join(' — ');
+            document.getElementById('modalItemLabel').textContent = label;
+            document.getElementById('dateOut').value = new Date().toISOString().split('T')[0];
+            document.getElementById('borrowModal').classList.add('open');
+        }
+
+        function closeBorrowModal() {
+            document.getElementById('borrowModal').classList.remove('open');
+            document.getElementById('borrowForm').reset();
+        }
+
+        document.getElementById('borrowForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('confirmBorrowBtn');
+            btn.disabled = true;
+            btn.textContent = 'Submitting...';
+
+            const id = parseInt(document.getElementById('borrowItemId').value, 10);
+            const firstName = document.getElementById('firstName').value.trim();
+            const surname = document.getElementById('surname').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const dateOut = document.getElementById('dateOut').value;
+
+            const { data, error } = await supabaseClient.rpc('borrow_equipment', {
+                p_id: id,
+                p_first_name: firstName,
+                p_surname: surname,
+                p_phone: phone,
+                p_email: email,
+                p_date_out: dateOut
+            });
+
+            btn.disabled = false;
+            btn.textContent = 'Confirm Borrow';
+
+            if (error || !data) {
+                showToast(error ? error.message : 'Item is no longer available.', true);
+                return;
+            }
+
+            closeBorrowModal();
+            showToast('Equipment booked out! Status updated to Unavailable (on loan).');
+            await loadEquipment();
+        });
+
+        document.getElementById('searchInput').addEventListener('input', renderTable);
+        document.getElementById('statusFilter').addEventListener('change', renderTable);
+
+        loadEquipment();
+    </script>
+</body>
+</html>

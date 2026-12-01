@@ -15,9 +15,12 @@
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="activities.html">What We Do</a>
-            <a href="speakers.html" class="active">Speakers</a>
+            <a href="speakers.html">Speakers</a>
+            <a href="telescopes.html">Telescopes</a>
+            <a href="library.html">Library</a>
             <a href="join.html">Join</a>
             <a href="faq.html">FAQ</a>
+            <a href="admin.html">Admin</a>
         </nav>
     </header>
 
@@ -46,7 +49,7 @@
         <!-- PART 1: PAST SPEAKERS                                            -->
         <!-- ================================================================ -->
         <section class="past-speakers-section">
-            <h2>Part 1: Past Speakers</h2>
+            <h1>Past Speakers</h1>
             <p>
                 Each entry below includes the speaker's biography, a summary of their presentation, a link to the recording where available, and the date of the talk.
             </p>
@@ -546,7 +549,7 @@
                 <!-- SPEAKER: Gideon de Beer (27 August 2025) -->
                 <article class="speaker-card">
                     <div class="speaker-media">
-                        <img src="https://i.postimg.cc/GtWHhLsk/JACQUESVANDELFT.jpg" alt="Gideon de Beer" class="speaker-photo">
+                        <img src="https://i.postimg.cc/qqPzMJC3/gideondebeer.jpg" alt="Gideon de Beer" class="speaker-photo">
                     </div>
                     <div class="speaker-details">
                         <div class="speaker-header">
@@ -646,7 +649,7 @@
                 <!-- SPEAKER: Dr Ros Skelton (10 December 2025) -->
                 <article class="speaker-card">
                     <div class="speaker-media">
-                        <div class="speaker-photo-placeholder">Image<br>Not available</div>
+                        <img src="https://i.postimg.cc/yxgDHgW0/drrosskelton.jpg" alt="Dr Ros Skelton" class="speaker-photo">
                     </div>
                     <div class="speaker-details">
                         <div class="speaker-header">
@@ -906,7 +909,7 @@
                 <!-- SPEAKER: Willem  Brazelle (23 October 2024) -->
                 <article class="speaker-card">
                     <div class="speaker-media">
-                        <img src="https://i.postimg.cc/7hFfYHTS/johncompton.jpg" alt="Willem  Brazelle" class="speaker-photo">
+                        <img src="https://i.postimg.cc/sX0CjFz6/WILLEMBRAZELLE.jpg" alt="Willem  Brazelle" class="speaker-photo">
                     </div>
                     <div class="speaker-details">
                         <div class="speaker-header">
@@ -923,7 +926,7 @@
                             <p><span class="not-available">Not available</span></p>
                         </div>
                         <div class="speaker-link-row">
-                            <strong>Talk Recording:</strong> <span class="not-available">Not available</span>
+                            <strong>Talk Recording:</strong> <a href="https://youtu.be/ly_OLuCRBkY?si=Ahf8Mv574sWzPYOL" target="_blank" rel="noopener noreferrer" class="button talk-link-btn">Watch Talk</a>
                         </div>
                     </div>
                 </article>
@@ -931,7 +934,7 @@
                 <!-- SPEAKER: Prof John Compton (27 November 2024) -->
                 <article class="speaker-card">
                     <div class="speaker-media">
-                        <img src="https://i.postimg.cc/yxgDHgW0/drrosskelton.jpg" alt="Prof John Compton" class="speaker-photo">
+                        <img src="https://i.postimg.cc/7hFfYHTS/johncompton.jpg" alt="Prof John Compton" class="speaker-photo">
                     </div>
                     <div class="speaker-details">
                         <div class="speaker-header">
@@ -948,7 +951,7 @@
                             <p><span class="not-available">Not available</span></p>
                         </div>
                         <div class="speaker-link-row">
-                            <strong>Talk Recording:</strong> <span class="not-available">Not available</span>
+                            <strong>Talk Recording:</strong> <a href="https://youtu.be/lL6faYF7dN4?si=QQQDx_jJnugQRyt9" target="_blank" rel="noopener noreferrer" class="button talk-link-btn">Watch Talk</a>
                         </div>
                     </div>
                 </article>
@@ -956,7 +959,7 @@
                 <!-- SPEAKER: Dr Ros Skelton (11 December 2024) -->
                 <article class="speaker-card">
                     <div class="speaker-media">
-                        <div class="speaker-photo-placeholder">Image<br>Not available</div>
+                        <img src="https://i.postimg.cc/yxgDHgW0/drrosskelton.jpg" alt="Dr Ros Skelton" class="speaker-photo">
                     </div>
                     <div class="speaker-details">
                         <div class="speaker-header">
@@ -966,7 +969,7 @@
                         <p class="speaker-topic"><strong>Topic:</strong> SAAO Update</p>
                         <div class="speaker-block">
                             <h5>Speaker Bio</h5>
-                            <p><span class="not-available">Not available</span></p>
+                            <p>Dr Rosalind Skelton has been appointed the new Managing Director of the South African Astronomical Observatory (NRF-SAAO).</p>
                         </div>
                         <div class="speaker-block">
                             <h5>Talk Summary</h5>
@@ -1948,19 +1951,52 @@
         </section>
 
         <!-- ================================================================ -->
-        <!-- PART 2: APPLY TO BE A SPEAKER (Placeholder ready for next step)  -->
+        <!-- PART 2: APPLY TO BE A SPEAKER                                    -->
         <!-- ================================================================ -->
-        <section class="apply-speaker-section" id="apply-speaker">
-            <h2>Part 2: Apply to Be a Speaker</h2>
-            <p>
-                <em>Speaker application form will be added here in the next step.</em>
-            </p>
+        <section class="speaker-section" id="apply-speaker">
+            <h2>Become a Speaker</h2>
+            <p>Have an astronomy topic, research project, or observation story to share with the ASSA Cape Centre? Fill out the form below to submit a talk proposal.</p>
+
+            <form id="speakerForm" class="speaker-form">
+                <div class="form-group">
+                    <label for="speakerName">Full Name *</label>
+                    <input type="text" id="speakerName" name="speakerName" placeholder="e.g., Jane Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="speakerEmail">Email Address *</label>
+                    <input type="email" id="speakerEmail" name="speakerEmail" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="talkTitle">Proposed Talk Title *</label>
+                    <input type="text" id="talkTitle" name="talkTitle" placeholder="e.g., Imaging Deep-Sky Nebulae from Cape Town" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="talkFormat">Preferred Format</label>
+                    <select id="talkFormat" name="talkFormat">
+                        <option value="In-Person (Cape Town)">In-Person (Cape Town)</option>
+                        <option value="Online / Zoom">Online / Zoom</option>
+                        <option value="Either">Either</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="talkSummary">Brief Talk Summary & Bio *</label>
+                    <textarea id="talkSummary" name="talkSummary" rows="5" placeholder="Tell us a bit about your talk and your background..." required></textarea>
+                </div>
+
+                <button type="submit" class="button submit-btn">Submit Speaker Request</button>
+            </form>
         </section>
+                
     </main>
 
     <footer>
         <p>© ASSA Cape Centre</p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
