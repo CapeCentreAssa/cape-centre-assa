@@ -1,11 +1,14 @@
 /* ===== GLOBAL RESET ===== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+
 /* ===== BODY ===== */
+
 body {
     font-family: 'Poppins', Arial, sans-serif;
     background: #0a0d14;
@@ -13,70 +16,118 @@ body {
     overflow-x: hidden;
 }
 
+
 /* ===== BACKGROUND GLOW SHAPES ===== */
+
 body::before,
 body::after {
     content: "";
     position: fixed;
+
     width: 500px;
     height: 500px;
+
     border-radius: 50%;
     filter: blur(120px);
+
     z-index: -1;
 }
 
 body::before {
     top: -150px;
     left: -150px;
-    background: linear-gradient(45deg, #ff00cc, #ffcc00);
+
+    background: linear-gradient(
+        45deg,
+        #ff00cc,
+        #ffcc00
+    );
 }
 
 body::after {
     bottom: -150px;
     right: -150px;
-    background: linear-gradient(45deg, #ff00cc, #ff6600);
+
+    background: linear-gradient(
+        45deg,
+        #ff00cc,
+        #ff6600
+    );
 }
 
+
 /* ===== HEADER ===== */
+
 header {
     position: fixed;
     top: 0;
+
     width: 100%;
+
     padding: 20px 40px;
+
     background: rgba(10, 13, 20, 0.6);
+
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     z-index: 1000;
 }
 
 header h1 {
     font-size: 1.5rem;
-    background: linear-gradient(90deg, #ff00cc, #ffcc00);
+
+    background: linear-gradient(
+        90deg,
+        #ff00cc,
+        #ffcc00
+    );
+
     -webkit-background-clip: text;
+    background-clip: text;
+
     -webkit-text-fill-color: transparent;
 }
 
-/* ===== NAV ===== */
+
+/* ===== NAVIGATION ===== */
+
 nav a {
     margin-left: 25px;
+
     text-decoration: none;
+
     color: #ccc;
+
     font-size: 0.9rem;
     letter-spacing: 1px;
+
     position: relative;
+
     transition: 0.3s;
 }
 
 nav a::after {
     content: "";
+
     position: absolute;
+
     left: 0;
     bottom: -5px;
-    width: 0%;
+
+    width: 0;
     height: 2px;
-    background: linear-gradient(90deg, #ff00cc, #ffcc00);
+
+    background: linear-gradient(
+        90deg,
+        #ff00cc,
+        #ffcc00
+    );
+
     transition: 0.3s;
 }
 
@@ -88,20 +139,28 @@ nav a:hover::after {
     width: 100%;
 }
 
+
 /* ===== MAIN ===== */
+
 main {
     padding: 120px 40px 60px;
+
     max-width: 1100px;
+
     margin: auto;
 }
 
+
 /* ===== JOIN SECTION ===== */
+
 .join-section {
     max-width: 700px;
     margin: auto;
 }
 
+
 /* ===== HEADINGS ===== */
+
 h2 {
     font-size: 2.5rem;
     margin-bottom: 15px;
@@ -109,31 +168,57 @@ h2 {
 
 h2::after {
     content: "";
+
     display: block;
+
     width: 50px;
     height: 3px;
+
     margin-top: 10px;
-    background: linear-gradient(90deg, #ff00cc, #ffcc00);
+
+    background: linear-gradient(
+        90deg,
+        #ff00cc,
+        #ffcc00
+    );
 }
 
+
 /* ===== TEXT ===== */
+
 p {
     color: #bbbbbb;
+
     line-height: 1.7;
+
     margin-bottom: 20px;
 }
 
-/* ===== BUTTON ===== */
+
+/* ===== BUTTONS ===== */
+
 .button {
     display: inline-block;
+
     margin: 10px 15px 0 0;
+
     padding: 10px 20px;
+
     border-radius: 25px;
+
     text-decoration: none;
+
     font-size: 0.85rem;
     letter-spacing: 1px;
-    background: linear-gradient(90deg, #ff00cc, #ffcc00);
+
+    background: linear-gradient(
+        90deg,
+        #ff00cc,
+        #ffcc00
+    );
+
     color: #000;
+
     transition: 0.3s;
 }
 
@@ -141,51 +226,217 @@ p {
     opacity: 0.8;
 }
 
+
 /* ===== FORM CONTAINER ===== */
+
 .form-container {
     max-width: 800px;
+
     margin: 50px auto;
 }
 
-/* Each page */
+
+/* ===== FORM PAGE ===== */
+
 .form-page {
     position: relative;
+
     margin-bottom: 40px;
 }
 
-/* Background image */
+
+/* ===== FORM BACKGROUND IMAGE ===== */
+
 .form-bg {
-    width: 100%;
     display: block;
+
+    width: 100%;
+    height: auto;
+
     border-radius: 10px;
 }
 
-/* ===== INPUT FIELDS (IMPORTANT NEW PART) ===== */
+
+/* ===== TEXT INPUT FIELDS ===== */
 
 .form-input {
     position: absolute;
-    padding: 1px 6px;
-    height: 16px;           /* 👈 THIS fixes the tall box */
+
+    height: 14px;
+
+    padding: 0px 6px;
+
     border: none;
     border-radius: 3px;
-    background: rgba(255,255,255,0.9);
+
+    background: rgba(255, 255, 255, 0.25);
+
+    font-family: 'Poppins', Arial, sans-serif;
+
     font-size: 11px;
+
     color: #000;
+
     outline: none;
+
+    z-index: 5;
 }
 
-/* Optional: nicer focus effect */
 .form-input:focus {
     box-shadow: 0 0 5px rgba(255, 0, 204, 0.6);
 }
 
+
+/* ===== MULTILINE PAGE 2 TEXT FIELDS ===== */
+
+.form-textarea {
+    position: absolute;
+
+    padding: 2px 5px;
+
+    border: none;
+    border-radius: 3px;
+
+    background: rgba(255, 255, 255, 0.30);
+
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 11px;
+    line-height: 14px;
+
+    color: #000;
+
+    outline: none;
+
+    resize: none;
+    overflow: hidden;
+
+    z-index: 5;
+}
+
+.form-textarea:focus {
+    box-shadow: 0 0 5px rgba(255, 0, 204, 0.1);
+}
+
+
+/* ===== CHECKBOX FIELDS ===== */
+
+.form-checkbox {
+    position: absolute;
+
+    width: 14px;
+    height: 14px;
+
+    margin: 0;
+    padding: 0;
+
+    cursor: pointer;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: rgba(255, 255, 255, 0.4);
+
+    border: 1px solid rgba(136, 136, 136, 0.4);
+
+    border-radius: 2px;
+
+    outline: none;
+
+    z-index: 10;
+}
+
+
+/* Checkbox when selected */
+
+.form-checkbox:checked {
+    background: #ff00cc;
+
+    border-color: #ff00cc;
+}
+
+
+/* White tick inside selected checkbox */
+
+.form-checkbox:checked::after {
+    content: "✓";
+
+    position: absolute;
+
+    top: -4px;
+    left: 1px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #ffffff;
+}
+
+
+/* Checkbox hover */
+
+.form-checkbox:hover {
+    box-shadow: 0 0 4px rgba(255, 0, 204, 0.5);
+}
+
+
+/* Checkbox keyboard focus */
+
+.form-checkbox:focus {
+    box-shadow: 0 0 5px rgba(255, 0, 204, 0.8);
+}
+
+
 /* ===== FOOTER ===== */
+
 footer {
     text-align: center;
+
     padding: 30px;
+
     margin-top: 60px;
+
     background: rgba(10, 13, 20, 0.6);
+
     backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
     border-top: 1px solid rgba(255, 255, 255, 0.05);
+
     color: #888;
+}
+
+footer p {
+    margin-bottom: 0;
+}
+
+
+/* ===== SMALLER SCREENS ===== */
+
+@media (max-width: 750px) {
+
+    header {
+        padding: 15px 20px;
+
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 0 8px;
+
+        font-size: 0.8rem;
+    }
+
+    main {
+        padding: 140px 20px 40px;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    .button {
+        margin-bottom: 5px;
+    }
 }
