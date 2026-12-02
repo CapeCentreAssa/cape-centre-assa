@@ -58,6 +58,12 @@
                 <button class="btn-secondary" onclick="signOutAdmin()">Sign Out</button>
             </div>
 
+            <!-- PENDING REQUESTS SUMMARY BOX -->
+            <div id="pendingRequestsBox" class="requests-panel" style="display:none;">
+                <h3>Pending Borrow Requests (<span id="pendingCount">0</span>)</h3>
+                <div id="pendingRequestsList"></div>
+            </div>
+
             <div class="admin-tabs">
                 <button class="tab-btn active" id="tabEquipment" onclick="switchTab('equipment')">Telescopes &amp; Equipment (All Columns)</button>
                 <button class="tab-btn" id="tabLibrary" onclick="switchTab('library')">Library Master List (All Columns)</button>
@@ -68,7 +74,8 @@
                 <select id="adminStatusFilter" class="filter-select">
                     <option value="ALL">All Statuses</option>
                     <option value="Available">Available</option>
-                    <option value="Unavailable (on loan)">Unavailable (on loan)</option>
+                    <option value="Currently on loan">Currently on loan</option>
+                    <option value="Unavailable (not usable)">Unavailable (not usable)</option>
                     <option value="Unavailable (missing)">Unavailable (missing)</option>
                 </select>
                 <button class="borrow-btn" id="addItemBtn" onclick="openAddModal()">+ Add Equipment Item</button>
@@ -82,10 +89,11 @@
                             <th class="yellow-col">Category</th>
                             <th class="yellow-col">Number</th>
                             <th class="yellow-col">Description</th>
-                            <th class="yellow-col">Location</th>
+                            <th class="admin-col">Location</th>
                             <th class="admin-col">Loaned to</th>
                             <th class="admin-col">Date Out</th>
                             <th class="yellow-col">Status</th>
+                            <th class="admin-col">Borrow Requests</th>
                             <th class="admin-col">Date in</th>
                             <th class="admin-col">Loan History</th>
                             <th class="admin-col">Comment</th>
@@ -96,7 +104,7 @@
                         </tr>
                     </thead>
                     <tbody id="adminEquipmentBody">
-                        <tr><td colspan="14">Loading...</td></tr>
+                        <tr><td colspan="15">Loading...</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -116,20 +124,21 @@
                             <th class="admin-col">Loaned to</th>
                             <th class="admin-col">Date Out</th>
                             <th class="yellow-col">Status</th>
+                            <th class="admin-col">Borrow Requests</th>
                             <th class="admin-col">Date In</th>
                             <th class="admin-col">Loan History</th>
                             <th class="admin-col">Actions</th>
                         </tr>
                     </thead>
                     <tbody id="adminLibraryBody">
-                        <tr><td colspan="13">Loading...</td></tr>
+                        <tr><td colspan="14">Loading...</td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
     </main>
 
-    <!-- Return Date Modal (Quick Return Button) -->
+    <!-- Return Date Modal (Standard Return) -->
     <div id="returnModal" class="modal-backdrop">
         <div class="modal-card">
             <h3>Record Item Return</h3>
@@ -144,6 +153,27 @@
                 <div class="modal-actions">
                     <button type="button" class="btn-secondary" onclick="closeReturnModal()">Cancel</button>
                     <button type="submit" class="borrow-btn">Complete Return</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Approve Borrow Request Modal (Requires Date In for current borrower first, then approves new borrower) -->
+    <div id="approveRequestModal" class="modal-backdrop">
+        <div class="modal-card">
+            <h3>Approve Borrow Request</h3>
+            <p id="approveItemLabel" class="modal-subtitle"></p>
+            <div id="currentBorrowerNotice" style="background:rgba(255,204,0,0.1); border:1px solid rgba(255,204,0,0.35); border-radius:10px; padding:12px; margin-bottom:14px; font-size:0.84rem; color:#ffe066;"></div>
+            <form id="approveRequestForm">
+                <input type="hidden" id="approveReqId">
+                <div class="form-group" id="approveDateInGroup">
+                    <label for="approveDateInInput">Step 1: Enter Date In for Current Borrower *</label>
+                    <input type="date" id="approveDateInInput" required>
+                </div>
+                <p id="newBorrowerSummary" style="font-size:0.84rem; color:#5effa8; margin-bottom:10px;"></p>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeApproveModal()">Cancel</button>
+                    <button type="submit" class="borrow-btn">Request Approved</button>
                 </div>
             </form>
         </div>
@@ -170,13 +200,14 @@
         let activeTab = 'equipment';
         let equipmentData = [];
         let libraryData = [];
+        let pendingRequests = [];
 
         function showToast(msg, isError = false) {
             const t = document.getElementById('toast');
             t.textContent = msg;
             t.className = isError ? 'save-toast error' : 'save-toast';
             t.style.display = 'block';
-            setTimeout(() => { t.style.display = 'none'; }, 3800);
+            setTimeout(() => { t.style.display = 'none'; }, 4200);
         }
 
         function escapeHtml(str) {
@@ -188,14 +219,11 @@
                 .replace(/"/g, '&quot;');
         }
 
-        // Extract "Name Surname" from "Name Surname Phone Email" (or fallback to full loaned_to string)
         function extractBorrowerName(loanedTo) {
             if (!loanedTo || !loanedTo.trim()) return 'Borrower';
             const tokens = loanedTo.trim().split(/\s+/);
-            // Strip trailing email and phone tokens if present
             let endIdx = tokens.length;
             if (endIdx > 1 && tokens[endIdx - 1].includes('@')) endIdx--;
-            // Remove trailing phone number tokens (digits / + / - / parentheses)
             while (endIdx > 2 && /^[+()\d-]+$/.test(tokens[endIdx - 1])) {
                 endIdx--;
             }
@@ -208,12 +236,18 @@
                 document.getElementById('loginSection').style.display = 'none';
                 document.getElementById('dashboardSection').style.display = 'block';
                 document.getElementById('loggedInUser').textContent = session.user.email;
-                await Promise.all([loadAdminEquipment(), loadAdminLibrary()]);
+                await refreshAllData();
             } else {
                 if (session) await supabaseClient.auth.signOut();
                 document.getElementById('loginSection').style.display = 'block';
                 document.getElementById('dashboardSection').style.display = 'none';
             }
+        }
+
+        async function refreshAllData() {
+            await Promise.all([loadAdminEquipment(), loadAdminLibrary(), loadPendingRequests()]);
+            renderPendingSummary();
+            renderActiveTable();
         }
 
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
@@ -266,7 +300,6 @@
                 return;
             }
             equipmentData = data || [];
-            if (activeTab === 'equipment') renderAdminEquipment();
         }
 
         async function loadAdminLibrary() {
@@ -280,7 +313,72 @@
                 return;
             }
             libraryData = data || [];
-            if (activeTab === 'library') renderAdminLibrary();
+        }
+
+        async function loadPendingRequests() {
+            const { data, error } = await supabaseClient
+                .from('borrow_requests')
+                .select('*')
+                .eq('status', 'Pending')
+                .order('created_at', { ascending: true });
+            if (error) {
+                showToast('Error loading borrow requests: ' + error.message, true);
+                return;
+            }
+            pendingRequests = data || [];
+        }
+
+        function renderPendingSummary() {
+            const box = document.getElementById('pendingRequestsBox');
+            const listEl = document.getElementById('pendingRequestsList');
+            document.getElementById('pendingCount').textContent = pendingRequests.length;
+
+            if (pendingRequests.length === 0) {
+                box.style.display = 'none';
+                return;
+            }
+
+            box.style.display = 'block';
+            listEl.innerHTML = pendingRequests.map(req => {
+                const item = req.item_type === 'equipment'
+                    ? equipmentData.find(x => x.id === req.item_id)
+                    : libraryData.find(x => x.id === req.item_id);
+                const itemName = item
+                    ? (req.item_type === 'equipment'
+                        ? `[Equipment] ${item.number || ''} ${item.description || ''}`
+                        : `[Library] ${item.book_nr || ''} ${item.book_title || ''}`)
+                    : `[${req.item_type} #${req.item_id}]`;
+
+                const reqText = `Request to Borrow from ${req.first_name} ${req.surname} ${req.phone} ${req.email}`;
+                return `
+                    <div class="request-row-card">
+                        <div>
+                            <strong style="color:#ffcc00;">${escapeHtml(itemName)}</strong><br>
+                            <span>${escapeHtml(reqText)}</span>
+                        </div>
+                        <div class="request-btn-group">
+                            <button class="approve-btn" onclick="openApproveModal(${req.id})">Approved</button>
+                            <button class="decline-btn" onclick="declineRequest(${req.id})">Declined</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderItemRequestsCell(itemType, itemId) {
+            const matching = pendingRequests.filter(r => r.item_type === itemType && r.item_id === itemId);
+            if (matching.length === 0) return '<td style="color:#777; font-size:0.8rem;">None</td>';
+
+            return `<td style="min-width:250px;">` + matching.map(req => {
+                const label = `Request to Borrow from ${req.first_name} ${req.surname} ${req.phone} ${req.email}`;
+                return `
+                    <div class="cell-request-item">
+                        <div style="margin-bottom:6px; font-size:0.8rem; color:#ffe066;">${escapeHtml(label)}</div>
+                        <button class="approve-btn" onclick="openApproveModal(${req.id})">Approved</button>
+                        <button class="decline-btn" onclick="declineRequest(${req.id})">Declined</button>
+                    </div>
+                `;
+            }).join('') + `</td>`;
         }
 
         function renderActiveTable() {
@@ -306,7 +404,7 @@
             });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="14">No matching equipment records.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="15">No matching equipment records.</td></tr>';
                 return;
             }
 
@@ -319,6 +417,7 @@
                     ${editableCell('equipment_items', r.id, 'loaned_to', r.loaned_to)}
                     ${editableCell('equipment_items', r.id, 'date_out', r.date_out)}
                     ${editableCell('equipment_items', r.id, 'status', r.status)}
+                    ${renderItemRequestsCell('equipment', r.id)}
                     ${editableCell('equipment_items', r.id, 'date_in', r.date_in)}
                     ${editableCell('equipment_items', r.id, 'loan_history', r.loan_history, 'history-cell')}
                     ${editableCell('equipment_items', r.id, 'comment', r.comment)}
@@ -346,7 +445,7 @@
             });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="13">No matching library records.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="14">No matching library records.</td></tr>';
                 return;
             }
 
@@ -362,6 +461,7 @@
                     ${editableCell('library_items', r.id, 'loaned_to', r.loaned_to)}
                     ${editableCell('library_items', r.id, 'date_out', r.date_out)}
                     ${editableCell('library_items', r.id, 'status', r.status)}
+                    ${renderItemRequestsCell('library', r.id)}
                     ${editableCell('library_items', r.id, 'date_in', r.date_in)}
                     ${editableCell('library_items', r.id, 'loan_history', r.loan_history, 'history-cell')}
                     <td style="white-space:nowrap;">
@@ -372,6 +472,7 @@
             `).join('');
         }
 
+        // Standard Return (marks item Available)
         async function processReturn(table, id, dateInVal) {
             const list = table === 'equipment_items' ? equipmentData : libraryData;
             const row = list.find(x => x.id === id);
@@ -381,8 +482,7 @@
             const returnLine = `Returned by ${nameSurname} ${dateInVal}`;
             const existingHistory = (row.loan_history || '').trim();
             const updatedHistory = existingHistory
-                ? `${existingHistory}
-${returnLine}`
+                ? `${existingHistory}\n${returnLine}`
                 : returnLine;
 
             const updates = {
@@ -404,8 +504,135 @@ ${returnLine}`
             }
 
             showToast(`Return logged (${returnLine}) and Status set to Available.`);
-            if (table === 'equipment_items') await loadAdminEquipment();
-            else await loadAdminLibrary();
+            await refreshAllData();
+        }
+
+        // Approve Request Flow:
+        // 1. Prompt admin for Date In of current borrower -> logs "Returned by Current Name Surname DateIn"
+        // 2. Updates item to new borrower, Date Out = today (approval date), Status = "Currently on loan",
+        //    and appends "Loaned by New Name Surname Phone Email DateOut" to Loan History.
+        function openApproveModal(reqId) {
+            const req = pendingRequests.find(r => r.id === reqId);
+            if (!req) return;
+
+            const isEquip = req.item_type === 'equipment';
+            const row = isEquip
+                ? equipmentData.find(x => x.id === req.item_id)
+                : libraryData.find(x => x.id === req.item_id);
+            if (!row) return;
+
+            document.getElementById('approveReqId').value = req.id;
+            const itemTitle = isEquip
+                ? [row.number, row.description].filter(Boolean).join(' — ')
+                : [row.book_nr, row.book_title].filter(Boolean).join(' — ');
+            document.getElementById('approveItemLabel').textContent = itemTitle;
+
+            const today = new Date().toISOString().split('T')[0];
+            const dateInGroup = document.getElementById('approveDateInGroup');
+            const dateInInput = document.getElementById('approveDateInInput');
+            const noticeEl = document.getElementById('currentBorrowerNotice');
+
+            if (row.loaned_to && row.loaned_to.trim() !== '') {
+                noticeEl.style.display = 'block';
+                noticeEl.innerHTML = `Currently loaned to: <strong>${escapeHtml(row.loaned_to)}</strong>.<br>Enter their <strong>Date In</strong> below before approving the new borrower.`;
+                dateInGroup.style.display = 'block';
+                dateInInput.required = true;
+                dateInInput.value = today;
+            } else {
+                noticeEl.style.display = 'none';
+                dateInGroup.style.display = 'none';
+                dateInInput.required = false;
+                dateInInput.value = '';
+            }
+
+            const newBorrowerFull = `${req.first_name} ${req.surname} ${req.phone} ${req.email}`;
+            document.getElementById('newBorrowerSummary').textContent =
+                `Step 2: Approving will assign loan to ${newBorrowerFull} with Date Out = ${today} and Status = "Currently on loan".`;
+
+            document.getElementById('approveRequestModal').classList.add('open');
+        }
+
+        function closeApproveModal() {
+            document.getElementById('approveRequestModal').classList.remove('open');
+        }
+
+        document.getElementById('approveRequestForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const reqId = parseInt(document.getElementById('approveReqId').value, 10);
+            const req = pendingRequests.find(r => r.id === reqId);
+            if (!req) return;
+
+            const isEquip = req.item_type === 'equipment';
+            const table = isEquip ? 'equipment_items' : 'library_items';
+            const row = isEquip
+                ? equipmentData.find(x => x.id === req.item_id)
+                : libraryData.find(x => x.id === req.item_id);
+            if (!row) return;
+
+            const approvalDate = new Date().toISOString().split('T')[0];
+            const dateInVal = document.getElementById('approveDateInInput').value;
+
+            let historyLines = [];
+            if ((row.loan_history || '').trim() !== '') {
+                historyLines.push(row.loan_history.trim());
+            }
+
+            // 1. Log return of previous borrower if currently loaned
+            if (row.loaned_to && row.loaned_to.trim() !== '' && dateInVal) {
+                const prevNameSurname = extractBorrowerName(row.loaned_to);
+                historyLines.push(`Returned by ${prevNameSurname} ${dateInVal}`);
+            }
+
+            // 2. Log new loan on approval date
+            const newBorrower = `${req.first_name.trim()} ${req.surname.trim()} ${req.phone.trim()} ${req.email.trim()}`;
+            historyLines.push(`Loaned by ${newBorrower} ${approvalDate}`);
+
+            const updates = {
+                status: 'Currently on loan',
+                loaned_to: newBorrower,
+                date_out: approvalDate,
+                date_in: null,
+                loan_history: historyLines.join('\n')
+            };
+
+            const { error: itemErr } = await supabaseClient
+                .from(table)
+                .update(updates)
+                .eq('id', row.id);
+
+            if (itemErr) {
+                showToast('Error updating item loan: ' + itemErr.message, true);
+                return;
+            }
+
+            const { error: reqErr } = await supabaseClient
+                .from('borrow_requests')
+                .update({ status: 'Approved' })
+                .eq('id', req.id);
+
+            if (reqErr) {
+                showToast('Item updated, but request status error: ' + reqErr.message, true);
+            } else {
+                showToast(`Request approved! Loaned to ${req.first_name} ${req.surname} (${approvalDate}).`);
+            }
+
+            closeApproveModal();
+            await refreshAllData();
+        });
+
+        async function declineRequest(reqId) {
+            if (!confirm('Decline this borrow request?')) return;
+            const { error } = await supabaseClient
+                .from('borrow_requests')
+                .update({ status: 'Declined' })
+                .eq('id', reqId);
+
+            if (error) {
+                showToast('Error declining request: ' + error.message, true);
+                return;
+            }
+            showToast('Borrow request declined.');
+            await refreshAllData();
         }
 
         async function handleCellEdit(td, table, id, field) {
@@ -413,7 +640,6 @@ ${returnLine}`
             const origVal = td.getAttribute('data-orig') || '';
             if (newVal === origVal) return;
 
-            // Special automatic return logic when admin enters a Date In
             if (field === 'date_in' && newVal !== '') {
                 await processReturn(table, id, newVal);
                 return;
@@ -474,8 +700,7 @@ ${returnLine}`
                 return;
             }
             showToast('Item deleted.');
-            if (table === 'equipment_items') await loadAdminEquipment();
-            else await loadAdminLibrary();
+            await refreshAllData();
         }
 
         function openAddModal() {
@@ -526,8 +751,7 @@ ${returnLine}`
             }
             closeAddModal();
             showToast('New item added!');
-            if (table === 'equipment_items') await loadAdminEquipment();
-            else await loadAdminLibrary();
+            await refreshAllData();
         });
 
         document.getElementById('adminSearch').addEventListener('input', renderActiveTable);

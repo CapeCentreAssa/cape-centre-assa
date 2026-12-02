@@ -29,7 +29,7 @@
     <main>
         <h2>Centre Library</h2>
         <p>
-            Search our catalogue of astronomy books, star atlases, and media. Click <strong>Borrow</strong> on any available item to check it out, and return it in person at a Cape Centre meeting.
+            Search our catalogue of astronomy books, star atlases, and media. Click <strong>Borrow</strong> on any available item to check it out, or click <strong>Request to borrow</strong> on items currently on loan.
         </p>
 
         <div class="controls-bar">
@@ -40,7 +40,7 @@
             <select id="statusFilter" class="filter-select">
                 <option value="ALL">All Statuses</option>
                 <option value="Available">Available</option>
-                <option value="Unavailable (on loan)">Unavailable (on loan)</option>
+                <option value="Currently on loan">Currently on loan</option>
                 <option value="Unavailable (missing)">Unavailable (missing)</option>
             </select>
         </div>
@@ -65,7 +65,7 @@
         </div>
     </main>
 
-    <!-- Borrow Modal -->
+    <!-- Direct Borrow Modal -->
     <div id="borrowModal" class="modal-backdrop">
         <div class="modal-card">
             <h3>Borrow Library Book</h3>
@@ -100,6 +100,40 @@
         </div>
     </div>
 
+    <!-- Request to Borrow Modal -->
+    <div id="requestModal" class="modal-backdrop">
+        <div class="modal-card">
+            <h3>Request to Borrow Book</h3>
+            <p id="requestBookLabel" class="modal-subtitle"></p>
+            <p style="font-size:0.82rem; color:#bbbbbb; margin-bottom:14px;">
+                This book is currently on loan. Submit your details below and the committee will arrange its return from the current borrower.
+            </p>
+            <form id="requestForm">
+                <input type="hidden" id="requestBookId">
+                <div class="form-group">
+                    <label for="reqFirstName">Name *</label>
+                    <input type="text" id="reqFirstName" required placeholder="e.g. Jane">
+                </div>
+                <div class="form-group">
+                    <label for="reqSurname">Surname *</label>
+                    <input type="text" id="reqSurname" required placeholder="e.g. Doe">
+                </div>
+                <div class="form-group">
+                    <label for="reqPhone">Phone Number *</label>
+                    <input type="tel" id="reqPhone" required placeholder="e.g. 082 123 4567">
+                </div>
+                <div class="form-group">
+                    <label for="reqEmail">Email Address *</label>
+                    <input type="email" id="reqEmail" required placeholder="e.g. jane@example.com">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeRequestModal()">Cancel</button>
+                    <button type="submit" class="request-btn" id="confirmRequestBtn">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <div id="toast" class="save-toast"></div>
 
     <script>
@@ -110,7 +144,7 @@
             t.textContent = msg;
             t.className = isError ? 'save-toast error' : 'save-toast';
             t.style.display = 'block';
-            setTimeout(() => { t.style.display = 'none'; }, 3800);
+            setTimeout(() => { t.style.display = 'none'; }, 4200);
         }
 
         function escapeHtml(str) {
@@ -175,12 +209,17 @@
                 const status = (book.status && book.status.trim() !== '') ? book.status.trim() : 'Available';
                 const lower = status.toLowerCase();
                 let badgeClass = 'status-loan';
-                if (lower === 'available') badgeClass = 'status-available';
-                else if (lower.includes('missing')) badgeClass = 'status-missing';
+                let actionBtn = '';
 
-                const borrowAction = lower === 'available'
-                    ? `<div><button class="borrow-btn" onclick="openBorrowModal(${book.id})">Borrow</button></div>`
-                    : '';
+                if (lower === 'available') {
+                    badgeClass = 'status-available';
+                    actionBtn = `<div><button class="borrow-btn" onclick="openBorrowModal(${book.id})">Borrow</button></div>`;
+                } else if (lower === 'currently on loan') {
+                    badgeClass = 'status-loan';
+                    actionBtn = `<div><button class="request-btn" onclick="openRequestModal(${book.id})">Request to borrow</button></div>`;
+                } else {
+                    badgeClass = 'status-missing';
+                }
 
                 return `
                     <tr>
@@ -192,7 +231,7 @@
                         <td>${escapeHtml(book.medium)}</td>
                         <td>
                             <span class="status-badge ${badgeClass}">${escapeHtml(status)}</span>
-                            ${borrowAction}
+                            ${actionBtn}
                         </td>
                     </tr>
                 `;
@@ -212,6 +251,20 @@
         function closeBorrowModal() {
             document.getElementById('borrowModal').classList.remove('open');
             document.getElementById('borrowForm').reset();
+        }
+
+        function openRequestModal(id) {
+            const book = allBooks.find(x => x.id === id);
+            if (!book) return;
+            document.getElementById('requestBookId').value = book.id;
+            const label = [book.book_nr, book.book_title].filter(Boolean).join(' — ');
+            document.getElementById('requestBookLabel').textContent = label;
+            document.getElementById('requestModal').classList.add('open');
+        }
+
+        function closeRequestModal() {
+            document.getElementById('requestModal').classList.remove('open');
+            document.getElementById('requestForm').reset();
         }
 
         document.getElementById('borrowForm').addEventListener('submit', async (e) => {
@@ -245,8 +298,42 @@
             }
 
             closeBorrowModal();
-            showToast('Book checked out! Status updated to Unavailable (on loan).');
+            showToast('Book checked out! Status updated to Currently on loan.');
             await loadLibrary();
+        });
+
+        document.getElementById('requestForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('confirmRequestBtn');
+            btn.disabled = true;
+            btn.textContent = 'Sending...';
+
+            const bookId = parseInt(document.getElementById('requestBookId').value, 10);
+            const firstName = document.getElementById('reqFirstName').value.trim();
+            const surname = document.getElementById('reqSurname').value.trim();
+            const phone = document.getElementById('reqPhone').value.trim();
+            const email = document.getElementById('reqEmail').value.trim();
+
+            const { error } = await supabaseClient.from('borrow_requests').insert([{
+                item_type: 'library',
+                item_id: bookId,
+                first_name: firstName,
+                surname: surname,
+                phone: phone,
+                email: email,
+                status: 'Pending'
+            }]);
+
+            btn.disabled = false;
+            btn.textContent = 'Submit Request';
+
+            if (error) {
+                showToast('Could not submit request: ' + error.message, true);
+                return;
+            }
+
+            closeRequestModal();
+            showToast('Request to borrow submitted to the committee!');
         });
 
         document.getElementById('searchInput').addEventListener('input', renderTable);
