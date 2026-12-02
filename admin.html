@@ -20,10 +20,10 @@
             <a href="speakers.html">Speakers</a>
             <a href="telescopes.html">Telescopes</a>
             <a href="library.html">Library</a>
-            <a href="newsletters.html" class="active">Newsletters</a>
+            <a href="newsletters.html">Newsletters</a>
             <a href="join.html">Join</a>
             <a href="faq.html">FAQ</a>
-            <a href="admin.html">Admin</a>
+            <a href="admin.html" class="active">Admin</a>
         </nav>
     </header>
 
@@ -32,7 +32,7 @@
         <div id="loginSection" class="admin-login-box">
             <h2>Admin Login</h2>
             <p style="font-size:0.88rem; margin-bottom:20px;">
-                Restricted to <strong>capecentre@gmail.com</strong>. Sign in to manage Equipment &amp; Library loans.
+                Restricted to <strong>capecentre@gmail.com</strong>. Sign in to manage Equipment, Library loans, and Newsletters.
             </p>
             <form id="loginForm">
                 <div class="form-group">
@@ -68,9 +68,11 @@
             <div class="admin-tabs">
                 <button class="tab-btn active" id="tabEquipment" onclick="switchTab('equipment')">Telescopes &amp; Equipment (All Columns)</button>
                 <button class="tab-btn" id="tabLibrary" onclick="switchTab('library')">Library Master List (All Columns)</button>
+                <button class="tab-btn" id="tabNewsletters" onclick="switchTab('newsletters')">Newsletters (The Cape Observer)</button>
             </div>
 
-            <div class="controls-bar">
+            <!-- SEARCH & FILTER CONTROLS (FOR EQUIPMENT & LIBRARY) -->
+            <div class="controls-bar" id="inventoryControlsBar">
                 <input type="text" id="adminSearch" class="search-input" placeholder="Search any field, borrower name, status, or history...">
                 <select id="adminStatusFilter" class="filter-select">
                     <option value="ALL">All Statuses</option>
@@ -135,6 +137,45 @@
                         <tr><td colspan="14">Loading...</td></tr>
                     </tbody>
                 </table>
+            </div>
+
+            <!-- NEWSLETTERS ADMIN PANEL -->
+            <div id="newslettersPanel" style="display:none;">
+                <div class="newsletter-card" style="margin-bottom:28px;">
+                    <h3 style="color:#ffcc00; margin-bottom:8px;">Publish New Newsletter (The Cape Observer)</h3>
+                    <p style="font-size:0.88rem; margin-bottom:18px;">
+                        Upload a new PDF issue and enter a short summary. It will appear immediately at the top of the <strong>Newsletters</strong> page.
+                    </p>
+
+                    <form id="newsletterUploadForm">
+                        <div class="form-group">
+                            <label for="nlTitle">Issue Heading *</label>
+                            <input type="text" id="nlTitle" placeholder="e.g., August 2026 — Cape Observer Issue 11" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nlDate">Issue Date * (used to order newest first)</label>
+                            <input type="date" id="nlDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nlSummary">Short Summary / Description *</label>
+                            <textarea id="nlSummary" rows="4" placeholder="Highlights, Member of the Month, upcoming talks, and Constellation of the Month..." required style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:rgba(10,14,24,0.9); color:#fff; font-family:'Poppins', sans-serif; font-size:0.9rem;"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nlFile">Newsletter PDF File *</label>
+                            <input type="file" id="nlFile" accept="application/pdf" required>
+                        </div>
+
+                        <button type="submit" id="nlSubmitBtn" class="borrow-btn" style="padding:10px 20px;">Upload &amp; Publish Newsletter</button>
+                    </form>
+                </div>
+
+                <h3 style="color:#ffcc00; margin-bottom:14px;">Uploaded Newsletters (Newest First)</h3>
+                <div id="adminNewsletterList" class="newsletter-list">
+                    <p style="color:#aaa;">Loading uploaded newsletters...</p>
+                </div>
             </div>
         </div>
     </main>
@@ -201,6 +242,7 @@
         let activeTab = 'equipment';
         let equipmentData = [];
         let libraryData = [];
+        let newsletterData = [];
         let pendingRequests = [];
 
         function showToast(msg, isError = false) {
@@ -246,9 +288,15 @@
         }
 
         async function refreshAllData() {
-            await Promise.all([loadAdminEquipment(), loadAdminLibrary(), loadPendingRequests()]);
+            await Promise.all([
+                loadAdminEquipment(),
+                loadAdminLibrary(),
+                loadPendingRequests(),
+                loadAdminNewsletters()
+            ]);
             renderPendingSummary();
             renderActiveTable();
+            renderAdminNewsletters();
         }
 
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
@@ -285,10 +333,20 @@
             activeTab = tab;
             document.getElementById('tabEquipment').classList.toggle('active', tab === 'equipment');
             document.getElementById('tabLibrary').classList.toggle('active', tab === 'library');
+            document.getElementById('tabNewsletters').classList.toggle('active', tab === 'newsletters');
+
             document.getElementById('equipmentPanel').style.display = tab === 'equipment' ? 'block' : 'none';
             document.getElementById('libraryPanel').style.display = tab === 'library' ? 'block' : 'none';
-            document.getElementById('addItemBtn').textContent = tab === 'equipment' ? '+ Add Equipment Item' : '+ Add Library Book';
-            renderActiveTable();
+            document.getElementById('newslettersPanel').style.display = tab === 'newsletters' ? 'block' : 'none';
+
+            const controlsBar = document.getElementById('inventoryControlsBar');
+            if (tab === 'newsletters') {
+                controlsBar.style.display = 'none';
+            } else {
+                controlsBar.style.display = 'flex';
+                document.getElementById('addItemBtn').textContent = tab === 'equipment' ? '+ Add Equipment Item' : '+ Add Library Book';
+                renderActiveTable();
+            }
         }
 
         async function loadAdminEquipment() {
@@ -316,6 +374,18 @@
             libraryData = data || [];
         }
 
+        async function loadAdminNewsletters() {
+            const { data, error } = await supabaseClient
+                .from('newsletters')
+                .select('*')
+                .order('issue_date', { ascending: false });
+            if (error) {
+                showToast('Error loading newsletters: ' + error.message, true);
+                return;
+            }
+            newsletterData = data || [];
+        }
+
         async function loadPendingRequests() {
             const { data, error } = await supabaseClient
                 .from('borrow_requests')
@@ -327,6 +397,105 @@
                 return;
             }
             pendingRequests = data || [];
+        }
+
+        function renderAdminNewsletters() {
+            const listEl = document.getElementById('adminNewsletterList');
+            if (!newsletterData || newsletterData.length === 0) {
+                listEl.innerHTML = '<p style="color:#aaa;">No newsletters uploaded via the dashboard yet.</p>';
+                return;
+            }
+
+            listEl.innerHTML = newsletterData.map(item => `
+                <div class="newsletter-card" style="display:flex; justify-content:space-between; align-items:flex-start; gap:18px;">
+                    <div>
+                        <h4>${escapeHtml(item.title)}</h4>
+                        <p style="font-size:0.8rem; color:#ffcc00; margin-bottom:6px;">Issue Date: ${escapeHtml(item.issue_date)}</p>
+                        <p class="newsletter-summary" style="margin-bottom:10px;">${escapeHtml(item.summary)}</p>
+                        <a href="${escapeHtml(item.pdf_url)}" target="_blank" class="download-btn" style="padding:6px 14px; font-size:0.8rem;">View PDF</a>
+                    </div>
+                    <button class="small-delete-btn" onclick="deleteNewsletter('${item.id}', '${escapeHtml(item.file_name)}')">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('newsletterUploadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const title = document.getElementById('nlTitle').value.trim();
+            const issueDate = document.getElementById('nlDate').value;
+            const summary = document.getElementById('nlSummary').value.trim();
+            const fileInput = document.getElementById('nlFile');
+            const file = fileInput.files[0];
+
+            if (!file) return;
+
+            const btn = document.getElementById('nlSubmitBtn');
+            btn.disabled = true;
+            btn.textContent = 'Uploading PDF...';
+
+            try {
+                const safeFileName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+
+                const { error: uploadError } = await supabaseClient.storage
+                    .from('newsletters')
+                    .upload(safeFileName, file, {
+                        contentType: 'application/pdf',
+                        upsert: false
+                    });
+
+                if (uploadError) throw uploadError;
+
+                const { data: urlData } = supabaseClient.storage
+                    .from('newsletters')
+                    .getPublicUrl(safeFileName);
+
+                const { error: dbError } = await supabaseClient
+                    .from('newsletters')
+                    .insert([{
+                        title: title,
+                        issue_date: issueDate,
+                        summary: summary,
+                        pdf_url: urlData.publicUrl,
+                        file_name: safeFileName
+                    }]);
+
+                if (dbError) throw dbError;
+
+                showToast('Newsletter published! It is now live at the top of the Newsletters page.');
+                document.getElementById('newsletterUploadForm').reset();
+                await refreshAllData();
+            } catch (err) {
+                showToast('Newsletter upload failed: ' + err.message, true);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Upload & Publish Newsletter';
+            }
+        });
+
+        async function deleteNewsletter(id, fileName) {
+            if (!confirm('Are you sure you want to delete this newsletter permanently?')) return;
+
+            const { error: storageErr } = await supabaseClient.storage
+                .from('newsletters')
+                .remove([fileName]);
+
+            if (storageErr) {
+                showToast('Storage delete warning: ' + storageErr.message, true);
+            }
+
+            const { error: dbErr } = await supabaseClient
+                .from('newsletters')
+                .delete()
+                .eq('id', id);
+
+            if (dbErr) {
+                showToast('Delete failed: ' + dbErr.message, true);
+                return;
+            }
+
+            showToast('Newsletter deleted.');
+            await refreshAllData();
         }
 
         function renderPendingSummary() {
@@ -384,7 +553,7 @@
 
         function renderActiveTable() {
             if (activeTab === 'equipment') renderAdminEquipment();
-            else renderAdminLibrary();
+            else if (activeTab === 'library') renderAdminLibrary();
         }
 
         function editableCell(table, id, field, value, extraClass = '') {
@@ -508,10 +677,6 @@
             await refreshAllData();
         }
 
-        // Approve Request Flow:
-        // 1. Prompt admin for Date In of current borrower -> logs "Returned by Current Name Surname DateIn"
-        // 2. Updates item to new borrower, Date Out = today (approval date), Status = "Currently on loan",
-        //    and appends "Loaned by New Name Surname Phone Email DateOut" to Loan History.
         function openApproveModal(reqId) {
             const req = pendingRequests.find(r => r.id === reqId);
             if (!req) return;
@@ -578,13 +743,11 @@
                 historyLines.push(row.loan_history.trim());
             }
 
-            // 1. Log return of previous borrower if currently loaned
             if (row.loaned_to && row.loaned_to.trim() !== '' && dateInVal) {
                 const prevNameSurname = extractBorrowerName(row.loaned_to);
                 historyLines.push(`Returned by ${prevNameSurname} ${dateInVal}`);
             }
 
-            // 2. Log new loan on approval date
             const newBorrower = `${req.first_name.trim()} ${req.surname.trim()} ${req.phone.trim()} ${req.email.trim()}`;
             historyLines.push(`Loaned by ${newBorrower} ${approvalDate}`);
 

@@ -6,6 +6,8 @@
     <title>Newsletters | ASSA Cape Centre</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
 </head>
 <body>
 
@@ -31,101 +33,27 @@
             Read and download monthly issues of <strong>The Cape Observer</strong>, featuring Cape Centre talks, member spotlights, astrophotography, outreach reports, and Constellation of the Month observing guides.
         </p>
 
-        <!-- 2025 SECTION -->
-        <section class="newsletter-year-section">
-            <h3 class="year-heading">2025</h3>
-            <div class="newsletter-list">
+        <!-- Future years (e.g., 2027+) uploaded via Admin appear automatically here -->
+        <div id="future-years-container"></div>
 
-                <article class="newsletter-card">
-                    <h4>October 2025 — Issue 2025-10</h4>
-                    <p class="newsletter-summary">
-                        Re-launch issue introducing the revamped newsletter, membership details, the Friends of the SAAO observatory maintenance initiative, upcoming talks (including <em>Finding Longitude</em> and <em>Radio Galaxy Remnants</em>), and a Constellation of the Month observing guide for <strong>Pegasus</strong> (M15, Stephan's Quintet, and the Deer Lick Galaxy).
-                    </p>
-                    <a href="newsletters/The%20Cape%20Observer%202025-10.pdf" download="The Cape Observer 2025-10.pdf" class="download-btn">
-                        Download October 2025 PDF
-                    </a>
-                </article>
-
-                <article class="newsletter-card">
-                    <h4>November 2025 — Issue 2025-11</h4>
-                    <p class="newsletter-summary">
-                        Welcomes eight new members, highlights upcoming talks (<em>Nuclear Fusion</em> by Dr Michael Schaaf and the SAAO year-end review by Dr Ros Skelton), shares astrophotography from Leeuwenboschfontein by Marius Reitz, and features a star chart and deep-sky guide for <strong>Andromeda</strong> (M31, M32, M110, NGC 891, and the Blue Snowball Nebula).
-                    </p>
-                    <a href="newsletters/The%20Cape%20Observer%202025-11.pdf" download="The Cape Observer 2025-11.pdf" class="download-btn">
-                        Download November 2025 PDF
-                    </a>
-                </article>
-
-                <article class="newsletter-card">
-                    <h4>December 2025 — Issue 2025-12</h4>
-                    <p class="newsletter-summary">
-                        Covers the Cape Town Science Centre youth outreach launch, the upcoming January 2026 Leeuwenboschfontein Event Horizon star party, Raoul Coetzee's LRGB/H&alpha; astrophotography of the Witch Head Nebula (IC 2118), and a Constellation of the Month guide for <strong>Eridanus</strong> (Achernar, the Eye of God Galaxy, and NGC 1332).
-                    </p>
-                    <a href="newsletters/The%20Cape%20Observer%202025-12.pdf" download="The Cape Observer 2025-12.pdf" class="download-btn">
-                        Download December 2025 PDF
-                    </a>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- 2026 SECTION -->
+        <!-- 2026 SECTION (Descending Order: Newest First) -->
         <section class="newsletter-year-section">
             <h3 class="year-heading">2026</h3>
-            <div class="newsletter-list">
+            <div class="newsletter-list" id="list-2026">
+                <!-- New 2026 issues uploaded via Admin will be injected right here at the top -->
 
                 <article class="newsletter-card">
-                    <h4>January 2026 — Issue 2026-01</h4>
+                    <h4>July 2026 - Cape Observer Issue 10</h4>
                     <p class="newsletter-summary">
-                        Launches the "Member of the Month" spotlight featuring astrophotographer <strong>Niels Luchters</strong> (and his narrowband images of NGC 6188 and NGC 6164), recaps the December Cape Town Science Centre outreach night, and provides a detailed observing guide for <strong>Taurus</strong> (Aldebaran, the Pleiades, Hyades, and Crab Nebula).
+                        Pays tribute to longtime Equipment Officer and devoted member <strong>Richard Sessions (1954–2026)</strong> with memories and photos from fellow members, recaps the Edgemead moongazing outreach and AGM details, and features a Constellation of the Month guide for <strong>Sagittarius</strong> (the Lagoon, Trifid, Swan, and Omega Nebulae plus the Sagittarius Star Clouds).
                     </p>
-                    <a href="newsletters/The%20Cape%20Observer%202026-01.pdf" download="The Cape Observer 2026-01.pdf" class="download-btn">
-                        Download January 2026 PDF
+                    <a href="newsletters/The%20Cape%20Observer%202026-07.pdf" download="The Cape Observer 2026-07.pdf" class="download-btn">
+                        Download July 2026 PDF
                     </a>
                 </article>
 
                 <article class="newsletter-card">
-                    <h4>February 2026 — Issue 2026-02</h4>
-                    <p class="newsletter-summary">
-                        Features Member of the Month <strong>Maurice Grapendaal</strong> (and his bi-colour Lagoon Nebula image), a full recap and photo gallery from the <strong>Leeuwenboschfontein Event Horizon 2026 Star Party</strong>, the 2026 speaker lineup, and a Constellation of the Month guide for <strong>Orion</strong> (M42, the Trapezium, Horsehead, and Flame Nebulae).
-                    </p>
-                    <a href="newsletters/The%20Cape%20Observer%202026-02.pdf" download="The Cape Observer 2026-02.pdf" class="download-btn">
-                        Download February 2026 PDF
-                    </a>
-                </article>
-
-                <article class="newsletter-card">
-                    <h4>March 2026 — Issue 2026-03</h4>
-                    <p class="newsletter-summary">
-                        Spotlights DIY telescope maker <strong>Renier Mulder</strong> (building a 10" f/6.45 Serrurier truss Dobsonian and 3D-printed Crayford focuser), reports on a new Simon's Town dark-sky observing site and the CTSC "train the trainers" youth outreach initiative, and covers <strong>Cancer</strong> (the Beehive Cluster M44 and Golden Eye Cluster M67).
-                    </p>
-                    <a href="newsletters/The%20Cape%20Observer%202026-03.pdf" download="The Cape Observer 2026-03.pdf" class="download-btn">
-                        Download March 2026 PDF
-                    </a>
-                </article>
-
-                <article class="newsletter-card">
-                    <h4>April 2026 — Issue 2026-04</h4>
-                    <p class="newsletter-summary">
-                        Profiles visual observer and outreach lead <strong>Carl Lindeman</strong> (from Apollo-era stargazing to V&amp;A Waterfront eclipse nights and Karoo/Namibia outreach), announces the Cape Centre YouTube channel and upcoming talks, and presents a Constellation of the Month guide for <strong>Leo</strong> (Regulus, the Leo Triplet, and the M105 Trio).
-                    </p>
-                    <a href="newsletters/The%20Cape%20Observer%202026-04.pdf" download="The Cape Observer 2026-04.pdf" class="download-btn">
-                        Download April 2026 PDF
-                    </a>
-                </article>
-
-                <article class="newsletter-card">
-                    <h4>May 2026 — Issue 2026-05</h4>
-                    <p class="newsletter-summary">
-                        Celebrates ASSA Historian and Archivist <strong>Chris de Coning</strong> as Member of the Month, highlights growing daytime school outreach demand with CTSC and Iziko Planetarium, and features a deep-sky guide to <strong>Virgo</strong> (Spica, the Sombrero Galaxy M104, M87, and Markarian's Chain) alongside Johann Bayer's 1603 star atlas.
-                    </p>
-                    <a href="newsletters/The%20Cape%20Observer%202026-05.pdf" download="The Cape Observer 2026-05.pdf" class="download-btn">
-                        Download May 2026 PDF
-                    </a>
-                </article>
-
-                <article class="newsletter-card">
-                    <h4>June 2026 — Issue 2026-06</h4>
+                    <h4>June 2026 - Cape Observer Issue 9</h4>
                     <p class="newsletter-summary">
                         Spotlights <strong>Kechil Kirkham</strong> (celebrating over 1,000 <em>Looking Up</em> radio shows on FMR, SKA software work, and astro-tourism), recaps International Dark Sky Week school visits across De Doorns and Cape Town, previews the July AGM, and provides an observing guide for <strong>Scorpius</strong> (Antares, M4, M6, M7, and the Cat's Paw Nebula).
                     </p>
@@ -135,18 +63,168 @@
                 </article>
 
                 <article class="newsletter-card">
-                    <h4>July 2026 — Issue 2026-07</h4>
+                    <h4>May 2026 - Cape Observer Issue 8</h4>
                     <p class="newsletter-summary">
-                        Pays tribute to longtime Equipment Officer and devoted member <strong>Richard Sessions (1954–2026)</strong> with memories and photos from fellow members, recaps the Edgemead moongazing outreach and AGM details, and features a Constellation of the Month guide for <strong>Sagittarius</strong> (the Lagoon, Trifid, Swan, and Omega Nebulae plus the Sagittarius Star Clouds).
+                        Celebrates ASSA Historian and Archivist <strong>Chris de Coning</strong> as Member of the Month, highlights growing daytime school outreach demand with CTSC and Iziko Planetarium, and features a deep-sky guide to <strong>Virgo</strong> (Spica, the Sombrero Galaxy M104, M87, and Markarian's Chain) alongside Johann Bayer's 1603 star atlas.
                     </p>
-                    <a href="newsletters/The%20Cape%20Observer%202026-07.pdf" download="The Cape Observer 2026-07.pdf" class="download-btn">
-                        Download July 2026 PDF
+                    <a href="newsletters/The%20Cape%20Observer%202026-05.pdf" download="The Cape Observer 2026-05.pdf" class="download-btn">
+                        Download May 2026 PDF
+                    </a>
+                </article>
+
+                <article class="newsletter-card">
+                    <h4>April 2026 - Cape Observer Issue 7</h4>
+                    <p class="newsletter-summary">
+                        Profiles visual observer and outreach lead <strong>Carl Lindeman</strong> (from Apollo-era stargazing to V&amp;A Waterfront eclipse nights and Karoo/Namibia outreach), announces the Cape Centre YouTube channel and upcoming talks, and presents a Constellation of the Month guide for <strong>Leo</strong> (Regulus, the Leo Triplet, and the M105 Trio).
+                    </p>
+                    <a href="newsletters/The%20Cape%20Observer%202026-04.pdf" download="The Cape Observer 2026-04.pdf" class="download-btn">
+                        Download April 2026 PDF
+                    </a>
+                </article>
+
+                <article class="newsletter-card">
+                    <h4>March 2026 - Cape Observer Issue 6</h4>
+                    <p class="newsletter-summary">
+                        Spotlights DIY telescope maker <strong>Renier Mulder</strong> (building a 10" f/6.45 Serrurier truss Dobsonian and 3D-printed Crayford focuser), reports on a new Simon's Town dark-sky observing site and the CTSC "train the trainers" youth outreach initiative, and covers <strong>Cancer</strong> (the Beehive Cluster M44 and Golden Eye Cluster M67).
+                    </p>
+                    <a href="newsletters/The%20Cape%20Observer%202026-03.pdf" download="The Cape Observer 2026-03.pdf" class="download-btn">
+                        Download March 2026 PDF
+                    </a>
+                </article>
+
+                <article class="newsletter-card">
+                    <h4>February 2026 - Cape Observer Issue 5</h4>
+                    <p class="newsletter-summary">
+                        Features Member of the Month <strong>Maurice Grapendaal</strong> (and his bi-colour Lagoon Nebula image), a full recap and photo gallery from the <strong>Leeuwenboschfontein Event Horizon 2026 Star Party</strong>, the 2026 speaker lineup, and a Constellation of the Month guide for <strong>Orion</strong> (M42, the Trapezium, Horsehead, and Flame Nebulae).
+                    </p>
+                    <a href="newsletters/The%20Cape%20Observer%202026-02.pdf" download="The Cape Observer 2026-02.pdf" class="download-btn">
+                        Download February 2026 PDF
+                    </a>
+                </article>
+
+                <article class="newsletter-card">
+                    <h4>January 2026 - Cape Observer Issue 4</h4>
+                    <p class="newsletter-summary">
+                        Launches the "Member of the Month" spotlight featuring astrophotographer <strong>Niels Luchters</strong> (and his narrowband images of NGC 6188 and NGC 6164), recaps the December Cape Town Science Centre outreach night, and provides a detailed observing guide for <strong>Taurus</strong> (Aldebaran, the Pleiades, Hyades, and Crab Nebula).
+                    </p>
+                    <a href="newsletters/The%20Cape%20Observer%202026-01.pdf" download="The Cape Observer 2026-01.pdf" class="download-btn">
+                        Download January 2026 PDF
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 2025 SECTION (Descending Order: Newest First) -->
+        <section class="newsletter-year-section">
+            <h3 class="year-heading">2025</h3>
+            <div class="newsletter-list" id="list-2025">
+
+                <article class="newsletter-card">
+                    <h4>December 2025 - Cape Observer Issue 3</h4>
+                    <p class="newsletter-summary">
+                        Covers the Cape Town Science Centre youth outreach launch, the upcoming January 2026 Leeuwenboschfontein Event Horizon star party, Raoul Coetzee's LRGB/H&alpha; astrophotography of the Witch Head Nebula (IC 2118), and a Constellation of the Month guide for <strong>Eridanus</strong> (Achernar, the Eye of God Galaxy, and NGC 1332).
+                    </p>
+                    <a href="newsletters/The%20Cape%20Observer%202025-12.pdf" download="The Cape Observer 2025-12.pdf" class="download-btn">
+                        Download December 2025 PDF
+                    </a>
+                </article>
+
+                <article class="newsletter-card">
+                    <h4>November 2025 - Cape Observer Issue 2</h4>
+                    <p class="newsletter-summary">
+                        Welcomes eight new members, highlights upcoming talks (<em>Nuclear Fusion</em> by Dr Michael Schaaf and the SAAO year-end review by Dr Ros Skelton), shares astrophotography from Leeuwenboschfontein by Marius Reitz, and features a star chart and deep-sky guide for <strong>Andromeda</strong> (M31, M32, M110, NGC 891, and the Blue Snowball Nebula).
+                    </p>
+                    <a href="newsletters/The%20Cape%20Observer%202025-11.pdf" download="The Cape Observer 2025-11.pdf" class="download-btn">
+                        Download November 2025 PDF
+                    </a>
+                </article>
+
+                <article class="newsletter-card">
+                    <h4>October 2025 - Cape Observer Issue 1</h4>
+                    <p class="newsletter-summary">
+                        Re-launch issue introducing the revamped newsletter, membership details, the Friends of the SAAO observatory maintenance initiative, upcoming talks (including <em>Finding Longitude</em> and <em>Radio Galaxy Remnants</em>), and a Constellation of the Month observing guide for <strong>Pegasus</strong> (M15, Stephan's Quintet, and the Deer Lick Galaxy).
+                    </p>
+                    <a href="newsletters/The%20Cape%20Observer%202025-10.pdf" download="The Cape Observer 2025-10.pdf" class="download-btn">
+                        Download October 2025 PDF
                     </a>
                 </article>
 
             </div>
         </section>
     </main>
+
+    <script>
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function createCardHtml(item) {
+            return `
+                <article class="newsletter-card">
+                    <h4>${escapeHtml(item.title)}</h4>
+                    <p class="newsletter-summary">${escapeHtml(item.summary)}</p>
+                    <a href="${escapeHtml(item.pdf_url)}" target="_blank" download="${escapeHtml(item.title)}.pdf" class="download-btn">
+                        Download ${escapeHtml(item.title)} PDF
+                    </a>
+                </article>
+            `;
+        }
+
+        async function loadUploadedNewsletters() {
+            if (typeof supabaseClient === 'undefined') return;
+
+            const { data, error } = await supabaseClient
+                .from('newsletters')
+                .select('*')
+                .order('issue_date', { ascending: false });
+
+            if (error || !data || data.length === 0) return;
+
+            const futureGroups = {};
+            const html2026 = [];
+            const html2025 = [];
+
+            data.forEach(item => {
+                const year = parseInt(String(item.issue_date).split('-')[0], 10);
+                if (year === 2026) {
+                    html2026.push(createCardHtml(item));
+                } else if (year === 2025) {
+                    html2025.push(createCardHtml(item));
+                } else if (!isNaN(year)) {
+                    if (!futureGroups[year]) futureGroups[year] = [];
+                    futureGroups[year].push(createCardHtml(item));
+                }
+            });
+
+            if (html2026.length > 0) {
+                document.getElementById('list-2026').insertAdjacentHTML('afterbegin', html2026.join(''));
+            }
+
+            if (html2025.length > 0) {
+                document.getElementById('list-2025').insertAdjacentHTML('afterbegin', html2025.join(''));
+            }
+
+            const sortedFutureYears = Object.keys(futureGroups).sort((a, b) => b - a);
+            if (sortedFutureYears.length > 0) {
+                document.getElementById('future-years-container').innerHTML = sortedFutureYears.map(yr => `
+                    <section class="newsletter-year-section">
+                        <h3 class="year-heading">${yr}</h3>
+                        <div class="newsletter-list">
+                            ${futureGroups[yr].join('')}
+                        </div>
+                    </section>
+                `).join('');
+            }
+        }
+
+        loadUploadedNewsletters();
+    </script>
 
 </body>
 </html>
