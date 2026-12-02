@@ -1183,3 +1183,74 @@ main.admin-main {
     background: rgba(255, 204, 0, 0.3);
     transform: translateY(-1px);
 }
+
+/* ========================================================================== */
+/* COMMITTEE MEMBERS PAGE STYLES                                              */
+/* ========================================================================== */
+
+.committee-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 28px;
+    margin-bottom: 40px;
+}
+
+.committee-card {
+    background: rgba(15, 19, 30, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 28px 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.committee-card:hover {
+    border-color: rgba(255, 204, 0, 0.45);
+    transform: translateY(-3px);
+}
+
+.committee-avatar {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    border: 3px solid transparent;
+    background: linear-gradient(#0f131e, #0f131e) padding-box,
+                linear-gradient(135deg, #ff00cc, #ffcc00) border-box;
+    margin-bottom: 16px;
+}
+
+.committee-avatar-placeholder {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #ffcc00;
+    border: 3px solid transparent;
+    background: linear-gradient(#171d2e, #171d2e) padding-box,
+                linear-gradient(135deg, #ff00cc, #ffcc00) border-box;
+    margin-bottom: 16px;
+}
+
+.committee-card h3 {
+    font-size: 1.12rem;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.committee-role {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #ffcc00;
+    margin-bottom: 0;
+}
