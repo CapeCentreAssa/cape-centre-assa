@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>ASSA Cape Centre</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | ASSA Cape Centre</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -21,34 +23,97 @@
             <a href="newsletters.html">Newsletters</a>
             <a href="join.html">Join</a>
             <a href="faq.html">FAQ</a>
-            <a href="contact.html">Contact</a>
             <a href="admin.html">Admin</a>
         </nav>
     </header>
 
     <main>
         <h2>About ASSA Cape Centre</h2>
-        <p>
-            The Cape Centre is one of several centres that form part of the Astronomical Society of Southern Africa (ASSA), 
-            a long-standing organisation founded in 1922 that connects astronomy enthusiasts across the region.
-        </p>
-        <p>
-          Our centre is based in Cape Town and works closely with the local astronomy community, 
-          including activities hosted at the South African Astronomical Observatory (SAAO). 
-          We are a diverse group of people united by a shared curiosity about the universe, 
-          and we welcome anyone with an interest in astronomy — no prior knowledge is required.  
-        </p>
-        <p>
-            The Cape Centre provides a space where people can learn, ask questions, 
-            share observations, and engage with both amateur and professional astronomy. 
-            Whether you are interested in astrophotography, observing the night sky, 
-            or learning about the latest discoveries, there is a place for you here.
-        </p>
-    </main>
 
-    <footer>
-        <p>© ASSA Cape Centre</p>
-    </footer>
+        <!-- HERO BANNER WITH SAAO DOME GROUP PHOTO -->
+        <section class="about-hero">
+            <div class="about-hero-text">
+                <p>
+                    The <strong>Cape Centre</strong> is the Cape Town branch of the <strong>Astronomical Society of Southern Africa (ASSA)</strong>—tracing its roots back to 1912 as South Africa's very first astronomical society.
+                </p>
+                <p>
+                    Based at the historic <strong>South African Astronomical Observatory (SAAO)</strong> in Observatory, Cape Town, we bring together curious beginners, visual stargazers, astrophotographers, and professional astronomers. No prior experience or telescope is required—just a curiosity about the southern sky.
+                </p>
+                <div class="about-cta-row">
+                    <a href="join.html" class="primary-cta-btn">Become a Member</a>
+                    <a href="history.html" class="secondary-cta-btn">Explore Our History</a>
+                </div>
+            </div>
+            <figure class="about-hero-media">
+                <img src="assets/groupphoto.jpg" alt="ASSA Cape Centre members with telescopes outside the SAAO dome in Cape Town; Photo by Eddy Nijeboer">
+                <figcaption>Cape Centre members with their telescopes outside the McClean Dome at SAAO, Observatory. Photo by Eddy Nijeboer</figcaption>
+            </figure>
+        </section>
+
+        <!-- HOW OUR MEETINGS WORK -->
+        <section class="about-section">
+            <h3 class="about-heading">Monthly Talks &amp; How Meetings Work</h3>
+            <div class="about-split">
+                <div class="about-cards-stack">
+                    <div class="about-info-card">
+                        <h4>In-Person at SAAO &amp; Live on Zoom</h4>
+                        <p>
+                            We host regular talks on <strong>Wednesday evenings</strong> at the <strong>SAAO Auditorium in Observatory, Cape Town</strong>, streamed simultaneously on <strong>Zoom</strong> so members anywhere can join live.
+                        </p>
+                    </div>
+                    <div class="about-info-card">
+                        <h4>Member Links &amp; YouTube Recordings</h4>
+                        <p>
+                            Zoom meeting links are emailed directly to members ahead of each talk. Missed a session or want to rewatch a lecture? Talks are recorded and uploaded to the <strong>ASSA Cape Centre YouTube channel</strong> afterward.
+                        </p>
+                    </div>
+                    <div class="about-info-card">
+                        <h4>First-Time Visitors Welcome</h4>
+                        <p>
+                            Not a member yet? Non-members are warmly invited to attend their <strong>first talk as a guest</strong> to experience a meeting firsthand. After your first visit, an active membership is required to continue attending talks.
+                        </p>
+                    </div>
+                </div>
+                <figure class="about-feature-photo">
+                    <img src="assets/talks-at-assa.jpg" alt="Members attending an astronomy lecture in the SAAO Auditorium">
+                    <figcaption>A Wednesday evening talk inside the SAAO Auditorium in Observatory.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- MEMBER BENEFITS & OUTREACH -->
+        <section class="about-section">
+            <h3 class="about-heading">Equipment Loans, Library &amp; Community</h3>
+            <div class="about-split about-split-reverse">
+                <figure class="about-feature-photo">
+                    <img src="assets/oct2019_vna.jpg" alt="ASSA Cape Centre sidewalk astronomy outreach at the V&A Waterfront">
+                    <figcaption>Public sidewalk astronomy outreach with Cape Centre telescopes at the V&amp;A Waterfront.</figcaption>
+                </figure>
+                <div class="about-cards-stack">
+                    <div class="about-info-card">
+                        <h4>Telescope &amp; Library Access</h4>
+                        <p>
+                            Want to try observing before buying your own gear, or dive deeper into astronomy books and star atlases? <strong>Members</strong> can borrow telescopes from our equipment collection and books from the Centre library.
+                        </p>
+                        <div class="about-card-actions">
+                            <a href="join.html" class="primary-cta-btn">Join to Borrow &amp; Attend</a>
+                            <a href="telescopes.html" class="secondary-cta-btn">Browse Telescopes</a>
+                        </div>
+                    </div>
+                    <div class="about-info-card">
+                        <h4>Outreach, Dark-Sky Trips &amp; <em>The Cape Observer</em></h4>
+                        <p>
+                            Beyond monthly lectures, members take part in dark-sky observing weekends, school and public stargazing nights, observatory open nights, and receive our monthly newsletter, <em>The Cape Observer</em>.
+                        </p>
+                        <div class="about-card-actions">
+                            <a href="committee.html" class="secondary-cta-btn">Meet the Committee</a>
+                            <a href="activities.html" class="secondary-cta-btn">See What We Do</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
 </body>
 </html>

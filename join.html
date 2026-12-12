@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ASSA Cape Centre</title>
+    <title>Join | ASSA Cape Centre</title>
 
     <link
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
@@ -51,26 +51,22 @@
             </p>
 
             <p>
-                You can join by filling out our membership form below and emailing it
-                to capecentre@gmail.com along with proof of payment.
-                Individual membership is R200 per year, while family membership is
-                R250 per year. Students can join at a reduced rate of R50 annually.
+                Fill out the interactive membership form directly below and click <strong>Submit Application</strong>—your answers will be sent straight to <strong>capecentre@gmail.com</strong>. Remember to also email your EFT proof of payment to <strong>capecentre@gmail.com</strong>. Individual membership is R200 per year, while family membership is R250 per year. Students can join at a reduced rate of R50 annually.
             </p>
 
             <p>
-                Once you join, you’ll be able to attend meetings, participate in events,
-                and become part of a community that shares your curiosity about the universe.
+                Once you join, you’ll be able to attend meetings, borrow telescopes and library books, participate in dark-sky events, and become part of a community that shares your curiosity about the universe.
             </p>
 
 
-            <!-- ==================== BUTTONS ==================== -->
+            <!-- ==================== PDF BUTTONS ==================== -->
 
             <a
                 href="assets/ASSA-Cape-Centre-Membership-Application.pdf"
                 target="_blank"
                 class="button"
             >
-                View Membership Form
+                View Membership Form (PDF)
             </a>
 
             <a
@@ -78,14 +74,13 @@
                 download
                 class="button"
             >
-                Download Membership Form
+                Download Membership Form (PDF)
             </a>
 
 
-            <!-- ==================== FORM ==================== -->
+            <!-- ==================== INTERACTIVE FORM ==================== -->
 
-            <div class="form-container">
-
+            <form id="membershipForm" class="form-container">
 
                 <!-- ==================== PAGE 1 ==================== -->
 
@@ -112,6 +107,7 @@
                     <input
                         type="text"
                         name="fullname"
+                        required
                         class="form-input"
                         style="top: 192px; left: 188px; width: 213px;"
                     >
@@ -120,6 +116,7 @@
                     <input
                         type="text"
                         name="main_surname"
+                        required
                         class="form-input"
                         style="top: 192px; left: 460px; width: 202px;"
                     >
@@ -136,6 +133,7 @@
                     <input
                         type="email"
                         name="main_email"
+                        required
                         class="form-input"
                         style="top: 212px; left: 365px; width: 297px;"
                     >
@@ -339,6 +337,7 @@
                     <input
                         type="checkbox"
                         name="page1_checkbox_1"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 251px; left: 192px;"
                     >
@@ -346,6 +345,7 @@
                     <input
                         type="checkbox"
                         name="page1_checkbox_2"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 251px; left: 258px;"
                     >
@@ -353,6 +353,7 @@
                     <input
                         type="checkbox"
                         name="page1_checkbox_3"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 375px; left: 192px;"
                     >
@@ -360,6 +361,7 @@
                     <input
                         type="checkbox"
                         name="page1_checkbox_4"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 375px; left: 258px;"
                     >
@@ -367,6 +369,7 @@
                     <input
                         type="checkbox"
                         name="page1_checkbox_5"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 503px; left: 193px;"
                     >
@@ -374,6 +377,7 @@
                     <input
                         type="checkbox"
                         name="page1_checkbox_6"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 503px; left: 259px;"
                     >
@@ -381,6 +385,7 @@
                     <input
                         type="checkbox"
                         name="page1_checkbox_7"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 630px; left: 194px;"
                     >
@@ -388,6 +393,7 @@
                     <input
                         type="checkbox"
                         name="page1_checkbox_8"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 630px; left: 260px;"
                     >
@@ -395,6 +401,7 @@
                     <input
                         type="checkbox"
                         name="page1_checkbox_9"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 790px; left: 78px;"
                     >
@@ -402,6 +409,7 @@
                     <input
                         type="checkbox"
                         name="page1_checkbox_10"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 817px; left: 77px;"
                     >
@@ -409,6 +417,7 @@
                     <input
                         type="checkbox"
                         name="page1_checkbox_11"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 789px; left: 291px;"
                     >
@@ -416,6 +425,7 @@
                     <input
                         type="checkbox"
                         name="page1_checkbox_12"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 816px; left: 291px;"
                     >
@@ -423,6 +433,7 @@
                     <input
                         type="checkbox"
                         name="page1_checkbox_13"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 790px; left: 505px;"
                     >
@@ -478,9 +489,7 @@
 
                     <!-- ===== PAGE 2 MULTILINE TEXT FIELDS ===== -->
 
-
                     <!-- Astronomy Interests -->
-
                     <textarea
                         name="astronomy_interests_line1"
                         class="form-textarea"
@@ -493,9 +502,7 @@
                         style="top: 417px; left: 33px; width: 632px; height: 16px;"
                     ></textarea>
 
-
                     <!-- Astronomy Equipment -->
-
                     <textarea
                         name="astronomy_equipment_line1"
                         class="form-textarea"
@@ -508,9 +515,7 @@
                         style="top: 467px; left: 33px; width: 631px; height: 16px;"
                     ></textarea>
 
-
                     <!-- Comments / Suggestions -->
-
                     <textarea
                         name="comments_suggestions_line1"
                         class="form-textarea"
@@ -546,11 +551,13 @@
                         class="form-input"
                         style="top: 626px; left: 273px; width: 300px; height: 14px;"
                     >
+
                     <!-- ===== PAGE 2 CHECKBOXES ===== -->
 
                     <input
                         type="checkbox"
                         name="question1_yes"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 242px; left: 35px;"
                     >
@@ -558,6 +565,7 @@
                     <input
                         type="checkbox"
                         name="question1_no"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 242px; left: 156px;"
                     >
@@ -565,6 +573,7 @@
                     <input
                         type="checkbox"
                         name="question2_yes"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 242px; left: 289px;"
                     >
@@ -572,6 +581,7 @@
                     <input
                         type="checkbox"
                         name="question2_no"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 241px; left: 447px;"
                     >
@@ -579,6 +589,7 @@
                     <input
                         type="checkbox"
                         name="question3_yes"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 271px; left: 203px;"
                     >
@@ -586,6 +597,7 @@
                     <input
                         type="checkbox"
                         name="question3_no"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 271px; left: 289px;"
                     >
@@ -596,6 +608,7 @@
                     <input
                         type="checkbox"
                         name="plan_annual_individual"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 296px; left: 35px;"
                     >
@@ -603,6 +616,7 @@
                     <input
                         type="checkbox"
                         name="plan_annual_family"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 297px; left: 289px;"
                     >
@@ -610,6 +624,7 @@
                     <input
                         type="checkbox"
                         name="plan_half_individual"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 271px; left: 447px;"
                     >
@@ -617,6 +632,7 @@
                     <input
                         type="checkbox"
                         name="plan_half_family"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 297px; left: 447px;"
                     >
@@ -624,6 +640,7 @@
                     <input
                         type="checkbox"
                         name="plan_student_individual"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 325px; left: 35px;"
                     >
@@ -631,6 +648,7 @@
                     <input
                         type="checkbox"
                         name="other_individual"
+                        value="Checked"
                         class="form-checkbox"
                         style="top: 325px; left: 126px;"
                     >
@@ -638,7 +656,28 @@
                 </div>
 
 
-            </div>
+                <!-- ==================== SUBMIT BAR ==================== -->
+
+                <div class="join-submit-box">
+                    <p>
+                        <strong>Final Step:</strong> Submit your form below, then email your EFT proof of payment to
+                        <a href="mailto:capecentre@gmail.com?subject=ASSA%20Cape%20Centre%20Proof%20of%20Payment" style="color: #ffcc00;">capecentre@gmail.com</a>.
+                    </p>
+                    <div class="join-submit-actions">
+                        <button type="submit" class="primary-cta-btn" id="joinSubmitBtn">
+                            Submit Membership Application
+                        </button>
+                        <a
+                            href="mailto:capecentre@gmail.com?subject=ASSA%20Cape%20Centre%20Proof%20of%20Payment"
+                            class="secondary-cta-btn"
+                        >
+                            Email Proof of Payment
+                        </a>
+                    </div>
+                    <p id="joinFormStatus" class="join-status-msg"></p>
+                </div>
+
+            </form>
 
         </div>
 
@@ -649,6 +688,7 @@
         <p>© ASSA Cape Centre</p>
     </footer>
 
+    <script src="script.js"></script>
 
 </body>
 
