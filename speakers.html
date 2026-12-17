@@ -6,6 +6,8 @@
     <title>Speakers | ASSA Cape Centre</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
 </head>
 <body>
 
@@ -66,7 +68,7 @@
             <div class="speakers-list">
 
                 <!-- SPEAKER: Yusuke Tampo (28 January 2026) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2026-01-28">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/05F6CfHj/yusuketampo.jpg" alt="Yusuke Tampo" class="speaker-photo">
                     </div>
@@ -91,7 +93,7 @@
                 </article>
 
                 <!-- SPEAKER: Barry Linton (25 February 2026) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2026-02-25">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/5yYXVYjy/BARRYLINTON.jpg" alt="Barry Linton" class="speaker-photo">
                     </div>
@@ -116,7 +118,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Christian Hettlage (25 March 2026) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2026-03-25">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/cCgvSg6K/christianhettlage.jpg" alt="Dr Christian Hettlage" class="speaker-photo">
                     </div>
@@ -141,7 +143,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Itumeleng Monageng (22 April 2026) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2026-04-22">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/Gt84C89Y/dritumelengmonageng.jpg" alt="Dr Itumeleng Monageng" class="speaker-photo">
                     </div>
@@ -166,7 +168,7 @@
                 </article>
 
                 <!-- SPEAKER: Chris de Coning (27 May 2026) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2026-05-27">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/vTg4sgDg/chrisdeconing.jpg" alt="Chris de Coning" class="speaker-photo">
                     </div>
@@ -191,7 +193,7 @@
                 </article>
 
                 <!-- SPEAKER: Prof Peter Dunsby (24 June 2026) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2026-06-24">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/hvkfPDdW/peterdunsby.jpg" alt="Prof Peter Dunsby" class="speaker-photo">
                     </div>
@@ -216,7 +218,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Marc Roffey (22 July 2026) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2026-07-22">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/kG0BXJtZ/marcroffey.jpg" alt="Dr Marc Roffey" class="speaker-photo">
                     </div>
@@ -241,7 +243,7 @@
                 </article>
 
                 <!-- SPEAKER: Thobekile Ngwane (26 August 2026) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2026-08-26">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/h46J0r3P/thobekile-ngwane-thobekile-ngwane.jpg" alt="Thobekile Ngwane" class="speaker-photo">
                     </div>
@@ -266,7 +268,7 @@
                 </article>
 
                 <!-- SPEAKER: Francis Bryan (23 September 2026) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2026-09-23">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/qqhNThgL/francisbryan.jpg" alt="Francis Bryan" class="speaker-photo">
                     </div>
@@ -291,7 +293,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Siphiwe Thwala (28 October 2026) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2026-10-28">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/D0JSTJmd/DRSIPHIWETHWALA.jpg" alt="Dr Siphiwe Thwala" class="speaker-photo">
                     </div>
@@ -316,7 +318,7 @@
                 </article>
 
                 <!-- SPEAKER: Reading Night (25 November 2026) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2026-11-25">
                     <div class="speaker-media">
                         <div class="speaker-photo-placeholder">Image<br>Not available</div>
                     </div>
@@ -341,7 +343,7 @@
                 </article>
 
                 <!-- SPEAKER: Not available (23 December 2026) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2026-12-23">
                     <div class="speaker-media">
                         <div class="speaker-photo-placeholder">Image<br>Not available</div>
                     </div>
@@ -376,7 +378,7 @@
             <div class="speakers-list">
 
                 <!-- SPEAKER: Kechil Kirkham (22 January 2025) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2025-01-22">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/6qky5WGh/kechil.jpg" alt="Kechil Kirkham" class="speaker-photo">
                     </div>
@@ -401,7 +403,7 @@
                 </article>
 
                 <!-- SPEAKER: Barry Linton (26 February 2025) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2025-02-26">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/5yYXVYjy/BARRYLINTON.jpg" alt="Barry Linton" class="speaker-photo">
                     </div>
@@ -426,7 +428,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Christian Hettlage (26 March 2025) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2025-03-26">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/cCgvSg6K/christianhettlage.jpg" alt="Dr Christian Hettlage" class="speaker-photo">
                     </div>
@@ -451,7 +453,7 @@
                 </article>
 
                 <!-- SPEAKER: Anke van Dyk (23 April 2025) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2025-04-23">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/vTg4sgDD/Anke-Van-Dyk-2.jpg" alt="Anke van Dyk" class="speaker-photo">
                     </div>
@@ -476,7 +478,7 @@
                 </article>
 
                 <!-- SPEAKER: Keith Gottschalk (28 May 2025) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2025-05-28">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/Kj6RvGgQ/Keith-Gottschalk-1.webp" alt="Keith Gottschalk" class="speaker-photo">
                     </div>
@@ -501,7 +503,7 @@
                 </article>
 
                 <!-- SPEAKER: Mikhail de Villiers (25 June 2025) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2025-06-25">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/MHCvK6jh/Mikhail-open-night-208x300.jpg" alt="Mikhail de Villiers" class="speaker-photo">
                     </div>
@@ -526,7 +528,7 @@
                 </article>
 
                 <!-- SPEAKER: Kyra Kummer (23 July 2025) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2025-07-23">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/0jTb2kJV/kyrakummer.jpg" alt="Kyra Kummer" class="speaker-photo">
                     </div>
@@ -551,7 +553,7 @@
                 </article>
 
                 <!-- SPEAKER: Gideon de Beer (27 August 2025) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2025-08-27">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/qqPzMJC3/gideondebeer.jpg" alt="Gideon de Beer" class="speaker-photo">
                     </div>
@@ -576,7 +578,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Christian Hettlage (24 September 2025) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2025-09-24">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/cCgvSg6K/christianhettlage.jpg" alt="Dr Christian Hettlage" class="speaker-photo">
                     </div>
@@ -601,7 +603,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Sushant Dutta (22 October 2025) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2025-10-22">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/44qK15F4/sushantdutta.jpg" alt="Dr Sushant Dutta" class="speaker-photo">
                     </div>
@@ -626,7 +628,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Michael Schaaf (26 November 2025) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2025-11-26">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/br7sNy24/michaelschaaf.jpg" alt="Dr Michael Schaaf" class="speaker-photo">
                     </div>
@@ -651,7 +653,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Ros Skelton (10 December 2025) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2025-12-10">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/yxgDHgW0/drrosskelton.jpg" alt="Dr Ros Skelton" class="speaker-photo">
                     </div>
@@ -686,7 +688,7 @@
             <div class="speakers-list">
 
                 <!-- SPEAKER: Professor Sally Macfarlane (24 January 2024) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2024-01-24">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/6qky5Wvs/profsallymacfarlane.jpg" alt="Professor Sally Macfarlane" class="speaker-photo">
                     </div>
@@ -711,7 +713,7 @@
                 </article>
 
                 <!-- SPEAKER: Sabyasachi Chattopadhay (28 February 2024) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2024-02-28">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/gjCnkzZb/Sabyasachi-Chattopadhyay.webp" alt="Sabyasachi Chattopadhay" class="speaker-photo">
                     </div>
@@ -736,7 +738,7 @@
                 </article>
 
                 <!-- SPEAKER: Kathryn Rosie (27 March 2024) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2024-03-27">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/br7sNy29/KATHRYNROSIE.png" alt="Kathryn Rosie" class="speaker-photo">
                     </div>
@@ -761,7 +763,7 @@
                 </article>
 
                 <!-- SPEAKER: Gideon De Beer (24 April 2024) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2024-04-24">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/qqPzMJC3/gideondebeer.jpg" alt="Gideon De Beer" class="speaker-photo">
                     </div>
@@ -786,7 +788,7 @@
                 </article>
 
                 <!-- SPEAKER: Jacques van Delft (22 May 2024) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2024-05-22">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/GtWHhLsk/JACQUESVANDELFT.jpg" alt="Jacques van Delft" class="speaker-photo">
                     </div>
@@ -811,7 +813,7 @@
                 </article>
 
                 <!-- SPEAKER: Christian Hettlage (26 June 2024) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2024-06-26">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/cCgvSg6K/christianhettlage.jpg" alt="Christian Hettlage" class="speaker-photo">
                     </div>
@@ -836,7 +838,7 @@
                 </article>
 
                 <!-- SPEAKER: Carl Lindeman (24 July 2024) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2024-07-24">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/3N4kT4Ww/carllindemann.jpg" alt="Carl Lindeman" class="speaker-photo">
                     </div>
@@ -861,7 +863,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Lisa Crause (28 August 2024) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2024-08-28">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/GtWHhLs5/lisacrause.jpg" alt="Dr Lisa Crause" class="speaker-photo">
                     </div>
@@ -886,7 +888,7 @@
                 </article>
 
                 <!-- SPEAKER: Kathleen Charlton (25 September 2024) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2024-09-25">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/prwpXWnf/kathleencharlton.jpg" alt="Kathleen Charlton" class="speaker-photo">
                     </div>
@@ -910,8 +912,8 @@
                     </div>
                 </article>
 
-                <!-- SPEAKER: Willem  Brazelle (23 October 2024) -->
-                <article class="speaker-card">
+                <!-- SPEAKER: Willem Brazelle (23 October 2024) -->
+                <article class="speaker-card" data-talk-date="2024-10-23">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/sX0CjFz6/WILLEMBRAZELLE.jpg" alt="Willem  Brazelle" class="speaker-photo">
                     </div>
@@ -936,7 +938,7 @@
                 </article>
 
                 <!-- SPEAKER: Prof John Compton (27 November 2024) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2024-11-27">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/7hFfYHTS/johncompton.jpg" alt="Prof John Compton" class="speaker-photo">
                     </div>
@@ -961,7 +963,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Ros Skelton (11 December 2024) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2024-12-11">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/yxgDHgW0/drrosskelton.jpg" alt="Dr Ros Skelton" class="speaker-photo">
                     </div>
@@ -996,7 +998,7 @@
             <div class="speakers-list">
 
                 <!-- SPEAKER: Patrick Woudt (25 January 2023) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2023-01-25">
                     <div class="speaker-media">
                         <div class="speaker-photo-placeholder">Image<br>Not available</div>
                     </div>
@@ -1021,7 +1023,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Lisa Crause (22 February 2023) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2023-02-22">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/GtWHhLs5/lisacrause.jpg" alt="Dr Lisa Crause" class="speaker-photo">
                     </div>
@@ -1046,7 +1048,7 @@
                 </article>
 
                 <!-- SPEAKER: Pamela Klassen (22 March 2023) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2023-03-22">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/SRBJNSzB/pamelaklassen.jpg" alt="Pamela Klassen" class="speaker-photo">
                     </div>
@@ -1071,7 +1073,7 @@
                 </article>
 
                 <!-- SPEAKER: Kim McAlpine (26 April 2023) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2023-04-26">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/4yDmNfhP/kimmcalpine.png" alt="Kim McAlpine" class="speaker-photo">
                     </div>
@@ -1096,7 +1098,7 @@
                 </article>
 
                 <!-- SPEAKER: Professor Sally MacFarlane (24 May 2023) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2023-05-24">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/6qky5Wvs/profsallymacfarlane.jpg" alt="Professor Sally MacFarlane" class="speaker-photo">
                     </div>
@@ -1121,7 +1123,7 @@
                 </article>
 
                 <!-- SPEAKER: Xola Ndaliso (28 June 2023) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2023-06-28">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/WpCD7nfh/xolandaliso.jpg" alt="Xola Ndaliso" class="speaker-photo">
                     </div>
@@ -1146,7 +1148,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Encarni Romanero (26 July 2023) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2023-07-26">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/Rh6WB6qH/drencarniromanero.jpg" alt="Dr Encarni Romanero" class="speaker-photo">
                     </div>
@@ -1171,7 +1173,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Stephen Potter (23 August 2023) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2023-08-23">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/ZnGCKbyv/Dr-Stephenpotter.jpg" alt="Dr Stephen Potter" class="speaker-photo">
                     </div>
@@ -1196,7 +1198,7 @@
                 </article>
 
                 <!-- SPEAKER: Alex Andersson (17 September 2023) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2023-09-17">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/gjXxWXrk/alexandersson.jpg" alt="Alex Andersson" class="speaker-photo">
                     </div>
@@ -1221,7 +1223,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Christian Hettlage (25 October 2023) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2023-10-25">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/cCgvSg6K/christianhettlage.jpg" alt="Dr Christian Hettlage" class="speaker-photo">
                     </div>
@@ -1246,7 +1248,7 @@
                 </article>
 
                 <!-- SPEAKER: Not available (22 November 2023) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2023-11-22">
                     <div class="speaker-media">
                         <div class="speaker-photo-placeholder">Image<br>Not available</div>
                     </div>
@@ -1271,7 +1273,7 @@
                 </article>
 
                 <!-- SPEAKER: Petri Vaisanen (13 December 2023) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2023-12-13">
                     <div class="speaker-media">
                         <div class="speaker-photo-placeholder">Image<br>Not available</div>
                     </div>
@@ -1306,7 +1308,7 @@
             <div class="speakers-list">
 
                 <!-- SPEAKER: Chris de Coning (26 January 2022) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2022-01-26">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/vTg4sgDg/chrisdeconing.jpg" alt="Chris de Coning" class="speaker-photo">
                     </div>
@@ -1331,7 +1333,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Sarah White (23 February 2022) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2022-02-23">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/VvrJ8r5q/drsarahwhite.jpg" alt="Dr Sarah White" class="speaker-photo">
                     </div>
@@ -1356,7 +1358,7 @@
                 </article>
 
                 <!-- SPEAKER: Keith Gottschalk (23 March 2022) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2022-03-23">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/Kj6RvGgQ/Keith-Gottschalk-1.webp" alt="Keith Gottschalk" class="speaker-photo">
                     </div>
@@ -1381,7 +1383,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Elias Aydi (27 April 2022) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2022-04-27">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/yxgDHgWR/dreliasaydi.jpg" alt="Dr Elias Aydi" class="speaker-photo">
                     </div>
@@ -1406,7 +1408,7 @@
                 </article>
 
                 <!-- SPEAKER: Shilpa Ranchod (25 May 2022) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2022-05-25">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/66g7h01Q/shilparanchod.jpg" alt="Shilpa Ranchod" class="speaker-photo">
                     </div>
@@ -1431,7 +1433,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Robin Catchpole (22 June 2022) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2022-06-22">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/Gt84C89G/drrobincatchpole.jpg" alt="Dr Robin Catchpole" class="speaker-photo">
                     </div>
@@ -1456,7 +1458,7 @@
                 </article>
 
                 <!-- SPEAKER: Simon de Wet (27 July 2022) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2022-07-27">
                     <div class="speaker-media">
                         <div class="speaker-photo-placeholder">Image<br>Not available</div>
                     </div>
@@ -1481,7 +1483,7 @@
                 </article>
 
                 <!-- SPEAKER: Tom Jarrett (24 August 2022) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2022-08-24">
                     <div class="speaker-media">
                         <div class="speaker-photo-placeholder">Image<br>Not available</div>
                     </div>
@@ -1506,7 +1508,7 @@
                 </article>
 
                 <!-- SPEAKER: Ludwig Schwardt (28 September 2022) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2022-09-28">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/zvsVXzRQ/ludwigschwardtjpeg.jpg" alt="Ludwig Schwardt" class="speaker-photo">
                     </div>
@@ -1531,7 +1533,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Peter Dunsby (26 October 2022) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2022-10-26">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/hvkfPDdW/peterdunsby.jpg" alt="Dr Peter Dunsby" class="speaker-photo">
                     </div>
@@ -1556,7 +1558,7 @@
                 </article>
 
                 <!-- SPEAKER: Not available (23 November 2022) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2022-11-23">
                     <div class="speaker-media">
                         <div class="speaker-photo-placeholder">Image<br>Not available</div>
                     </div>
@@ -1581,7 +1583,7 @@
                 </article>
 
                 <!-- SPEAKER: Petri Vaisanen (07 December 2022) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2022-12-07">
                     <div class="speaker-media">
                         <div class="speaker-photo-placeholder">Image<br>Not available</div>
                     </div>
@@ -1616,7 +1618,7 @@
             <div class="speakers-list">
 
                 <!-- SPEAKER: Professor Jonathan Shock (03 March 2021) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2021-03-03">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/rsBKFVtG/jonathanshock.jpg" alt="Professor Jonathan Shock" class="speaker-photo">
                     </div>
@@ -1641,7 +1643,7 @@
                 </article>
 
                 <!-- SPEAKER: William Wren (24 March 2021) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2021-03-24">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/v8k1vzSZ/williamwren.jpg" alt="William Wren" class="speaker-photo">
                     </div>
@@ -1666,7 +1668,7 @@
                 </article>
 
                 <!-- SPEAKER: Erik Osinga (28 April 2021) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2021-04-28">
                     <div class="speaker-media">
                         <div class="speaker-photo-placeholder">Image<br>Not available</div>
                     </div>
@@ -1691,7 +1693,7 @@
                 </article>
 
                 <!-- SPEAKER: Professor John Compton (26 May 2021) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2021-05-26">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/7hFfYHTS/johncompton.jpg" alt="Professor John Compton" class="speaker-photo">
                     </div>
@@ -1716,7 +1718,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Jacinta Delhaize (23 June 2021) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2021-06-23">
                     <div class="speaker-media">
                         <div class="speaker-photo-placeholder">Image<br>Not available</div>
                     </div>
@@ -1741,7 +1743,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Sharmila Goedhart (21 July 2021) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2021-07-21">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/8cJ7SJsm/drsharmilagoedhart.jpg" alt="Dr Sharmila Goedhart" class="speaker-photo">
                     </div>
@@ -1766,7 +1768,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Ros Skelton (25 August 2021) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2021-08-25">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/yxgDHgW0/drrosskelton.jpg" alt="Dr Ros Skelton" class="speaker-photo">
                     </div>
@@ -1791,7 +1793,7 @@
                 </article>
 
                 <!-- SPEAKER: Quiz (22 September 2021) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2021-09-22">
                     <div class="speaker-media">
                         <div class="speaker-photo-placeholder">Image<br>Not available</div>
                     </div>
@@ -1816,7 +1818,7 @@
                 </article>
 
                 <!-- SPEAKER: Mark Hurn (27 October 2021) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2021-10-27">
                     <div class="speaker-media">
                         <div class="speaker-photo-placeholder">Image<br>Not available</div>
                     </div>
@@ -1841,7 +1843,7 @@
                 </article>
 
                 <!-- SPEAKER: Dr Jacqueline Mitton (24 November 2021) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2021-11-24">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/GtWHhLsD/jacquelinemitton.jpg" alt="Dr Jacqueline Mitton" class="speaker-photo">
                     </div>
@@ -1866,7 +1868,7 @@
                 </article>
 
                 <!-- SPEAKER: Petri Vaisanen (08 December 2021) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2021-12-08">
                     <div class="speaker-media">
                         <div class="speaker-photo-placeholder">Image<br>Not available</div>
                     </div>
@@ -1901,7 +1903,7 @@
             <div class="speakers-list">
 
                 <!-- SPEAKER: Professor David Buckley (22 July 2020) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2020-07-22">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/Kjk12k4g/davidbuckley.jpg" alt="Professor David Buckley" class="speaker-photo">
                     </div>
@@ -1926,7 +1928,7 @@
                 </article>
 
                 <!-- SPEAKER: Auke Slotegraaf (28 October 2020) -->
-                <article class="speaker-card">
+                <article class="speaker-card" data-talk-date="2020-10-28">
                     <div class="speaker-media">
                         <img src="https://i.postimg.cc/zvbyrb3B/aukeslotegraaf.jpg" alt="Auke Slotegraaf" class="speaker-photo">
                     </div>
@@ -1987,7 +1989,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="talkSummary">Brief Talk Summary & Bio *</label>
+                    <label for="talkSummary">Brief Talk Summary &amp; Bio *</label>
                     <textarea id="talkSummary" name="talkSummary" rows="5" placeholder="Tell us a bit about your talk and your background..." required></textarea>
                 </div>
 
@@ -2001,6 +2003,129 @@
         <p>© ASSA Cape Centre</p>
     </footer>
 
+    <script>
+        function escapeSpeakerHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatSpeakerParagraphs(text) {
+            if (!text || !text.trim()) return '<span class="not-available">Not available</span>';
+            return escapeSpeakerHtml(text.trim())
+                .replace(/\n\s*\n/g, '<br><br>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function formatSpeakerDate(isoDate) {
+            if (!isoDate) return '';
+            const parts = isoDate.split('-');
+            if (parts.length !== 3) return isoDate;
+            const months = [
+                'January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'
+            ];
+            const year = parts[0];
+            const monthName = months[parseInt(parts[1], 10) - 1] || parts[1];
+            const day = parts[2].padStart(2, '0');
+            return `${day} ${monthName} ${year}`;
+        }
+
+        function buildCardInnerHtml(talk) {
+            const mediaHtml = talk.photo_url
+                ? `<img src="${escapeSpeakerHtml(talk.photo_url)}" alt="${escapeSpeakerHtml(talk.speaker_name)}" class="speaker-photo">`
+                : `<div class="speaker-photo-placeholder">Image<br>Not available</div>`;
+
+            const recordingHtml = talk.youtube_url
+                ? `<a href="${escapeSpeakerHtml(talk.youtube_url)}" target="_blank" rel="noopener noreferrer" class="button talk-link-btn">Watch Talk</a>`
+                : `<span class="not-available">Not available</span>`;
+
+            return `
+                <div class="speaker-media">${mediaHtml}</div>
+                <div class="speaker-details">
+                    <div class="speaker-header">
+                        <h4 class="speaker-name">${escapeSpeakerHtml(talk.speaker_name)}</h4>
+                        <span class="speaker-date">${escapeSpeakerHtml(formatSpeakerDate(talk.talk_date))}</span>
+                    </div>
+                    <p class="speaker-topic"><strong>Topic:</strong> ${escapeSpeakerHtml(talk.topic)}</p>
+                    <div class="speaker-block">
+                        <h5>Speaker Bio</h5>
+                        <p>${formatSpeakerParagraphs(talk.speaker_bio)}</p>
+                    </div>
+                    <div class="speaker-block">
+                        <h5>Talk Summary</h5>
+                        <p>${formatSpeakerParagraphs(talk.talk_summary)}</p>
+                    </div>
+                    <div class="speaker-link-row">
+                        <strong>Talk Recording:</strong> ${recordingHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        async function syncDynamicSpeakerTalks() {
+            if (typeof supabaseClient === 'undefined') return;
+
+            const { data, error } = await supabaseClient
+                .from('speaker_talks')
+                .select('*')
+                .order('talk_date', { ascending: false });
+
+            if (error || !data || data.length === 0) return;
+
+            const pastSection = document.querySelector('.past-speakers-section');
+            const jumpBar = document.querySelector('.year-jump-bar');
+
+            data.forEach(talk => {
+                const existingCard = document.querySelector(`.speaker-card[data-talk-date="${talk.talk_date}"]`);
+
+                // If this date already exists as a static card on the page, update it in place with any admin edits
+                if (existingCard) {
+                    existingCard.innerHTML = buildCardInnerHtml(talk);
+                    return;
+                }
+
+                // Otherwise, insert brand-new talks added via Admin into the appropriate year group
+                const year = (talk.talk_date || '').split('-')[0];
+                if (!year) return;
+
+                let yearGroup = document.getElementById(`year-${year}`);
+                if (!yearGroup) {
+                    yearGroup = document.createElement('section');
+                    yearGroup.className = 'speakers-year-group';
+                    yearGroup.id = `year-${year}`;
+                    yearGroup.innerHTML = `<h3 class="year-heading">${escapeSpeakerHtml(year)} Talks</h3><div class="speakers-list"></div>`;
+
+                    const firstExistingYear = pastSection.querySelector('.speakers-year-group');
+                    if (firstExistingYear) {
+                        pastSection.insertBefore(yearGroup, firstExistingYear);
+                    } else {
+                        pastSection.appendChild(yearGroup);
+                    }
+
+                    if (jumpBar && !jumpBar.querySelector(`a[href="#year-${year}"]`)) {
+                        const jumpLink = document.createElement('a');
+                        jumpLink.href = `#year-${year}`;
+                        jumpLink.className = 'button';
+                        jumpLink.textContent = year;
+                        jumpBar.insertBefore(jumpLink, jumpBar.firstChild);
+                    }
+                }
+
+                const listContainer = yearGroup.querySelector('.speakers-list');
+                const card = document.createElement('article');
+                card.className = 'speaker-card';
+                card.setAttribute('data-talk-date', talk.talk_date);
+                card.innerHTML = buildCardInnerHtml(talk);
+                listContainer.insertBefore(card, listContainer.firstChild);
+            });
+        }
+
+        syncDynamicSpeakerTalks();
+    </script>
     <script src="script.js"></script>
 </body>
 </html>
